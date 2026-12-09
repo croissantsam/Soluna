@@ -1,0 +1,14 @@
+# XcodeGen output. Run `xcodegen generate` to recreate it.
+Soluna.xcodeproj/
+
+# Build products
+DerivedData/
+build/
+*.xcarchive
+
+# macOS
+.DS_Store
+
+# Tool folders
+.freebuff/
+.cloud-attachments/

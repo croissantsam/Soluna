@@ -1,0 +1,179 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    # macOS 26 image: Xcode 26 by default, Apple Silicon. The app needs the
+    # macOS 26 SDK (SwiftUI launch behaviour) and targets macOS 15 or later.
+    runs-on: macos-26
+    env:
+      SIGNING_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+      SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v5
+
+      - name: Read the version
+        id: version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          project_version=$(grep -m1 'MARKETING_VERSION' project.yml \
+            | sed -E 's/.*MARKETING_VERSION: *"?([0-9][0-9.]*)"?.*/\1/')
+          if [[ "$REF_TYPE" == "tag" ]]; then
+            version="${REF_NAME#v}"
+            tag="$REF_NAME"
+          else
+            version="$project_version"
+            tag="v$version"
+          fi
+          if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+            echo "Cannot read a version (got '$version') from the tag or project.yml." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Building $tag"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate the Xcode project
+        run: xcodegen generate
+
+      # Optional. Without these secrets the app is signed ad hoc, as it is for
+      # local builds, and macOS warns on the first launch of the download.
+      - name: Import the Developer ID certificate
+        if: env.SIGNING_CERTIFICATE != ''
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/build.keychain-db"
+          keychain_password=$(uuidgen)
+          echo "$SIGNING_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" \
+            -P "$SIGNING_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s \
+            -k "$keychain_password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" \
+            $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/certificate.p12"
+
+      - name: Build the app
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          signing=()
+          if [[ -n "${SIGNING_CERTIFICATE:-}" ]]; then
+            signing=(
+              DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
+              CODE_SIGN_STYLE=Manual
+              CODE_SIGN_IDENTITY="Developer ID Application"
+              ENABLE_HARDENED_RUNTIME=YES
+            )
+          fi
+
+          xcodebuild archive \
+            -project Soluna.xcodeproj \
+            -scheme Soluna \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath "$RUNNER_TEMP/Soluna.xcarchive" \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            MARKETING_VERSION="$VERSION" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            ${signing[@]+"${signing[@]}"}
+
+          app="$RUNNER_TEMP/Soluna.xcarchive/Products/Applications/Soluna.app"
+          test -d "$app"
+          mkdir -p "$RUNNER_TEMP/dist"
+          ditto "$app" "$RUNNER_TEMP/dist/Soluna.app"
+
+          codesign --verify --deep --strict "$RUNNER_TEMP/dist/Soluna.app"
+          lipo -archs "$RUNNER_TEMP/dist/Soluna.app/Contents/MacOS/Soluna"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" \
+            "$RUNNER_TEMP/dist/Soluna.app/Contents/Info.plist"
+
+      - name: Notarize and staple
+        if: env.SIGNING_CERTIFICATE != '' && env.APPLE_APP_PASSWORD != ''
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/dist/Soluna.app"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" \
+            --apple-id "$APPLE_ID" \
+            --password "$APPLE_APP_PASSWORD" \
+            --team-id "$APPLE_TEAM_ID" \
+            --wait
+          xcrun stapler staple "$app"
+          xcrun stapler validate "$app"
+
+      # Zipped after stapling, because stapling changes the bundle.
+      - name: Zip the app
+        id: zip
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          name="Soluna-$VERSION-macOS.zip"
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$RUNNER_TEMP/dist/Soluna.app" "$RUNNER_TEMP/dist/$name"
+          shasum -a 256 "$RUNNER_TEMP/dist/$name"
+          echo "path=$RUNNER_TEMP/dist/$name" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the GitHub release
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP: ${{ steps.zip.outputs.path }}
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/notes.md"
+          {
+            echo "Soluna $VERSION for macOS 15 or later."
+            echo "Universal build: Apple Silicon and Intel."
+            echo
+            if [[ -n "${SIGNING_CERTIFICATE:-}" && -n "${APPLE_APP_PASSWORD:-}" ]]; then
+              echo "Signed with a Developer ID and notarized by Apple. Unzip the download and move Soluna to Applications."
+            else
+              echo "This build is signed ad hoc, not notarized. macOS warns on the first launch. Unzip the download, move Soluna to Applications, then run:"
+              echo
+              echo '```sh'
+              echo 'xattr -dr com.apple.quarantine /Applications/Soluna.app'
+              echo '```'
+            fi
+          } > "$notes"
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --title "Soluna $VERSION" \
+              --target "$GITHUB_SHA" \
+              --generate-notes \
+              --notes-file "$notes"
+          fi

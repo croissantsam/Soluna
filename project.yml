@@ -1,0 +1,61 @@
+name: Soluna
+options:
+  bundleIdPrefix: app.soluna
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+    CLANG_ENABLE_MODULES: YES
+targets:
+  Soluna:
+    type: application
+    platform: macOS
+    sources:
+      - path: Soluna
+    settings:
+      base:
+        PRODUCT_NAME: Soluna
+        PRODUCT_BUNDLE_IDENTIFIER: app.soluna.Soluna
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Soluna/Resources/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_PREVIEWS: YES
+        COMBINE_HIDPI_IMAGES: YES
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+  SolunaTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: SolunaTests
+    dependencies:
+      - target: Soluna
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.soluna.SolunaTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Soluna.app/Contents/MacOS/Soluna"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Soluna:
+    build:
+      targets:
+        Soluna: all
+        SolunaTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - SolunaTests
+    archive:
+      config: Release
