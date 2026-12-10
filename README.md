@@ -4,8 +4,9 @@
 
 A native macOS app that shows the current solar phase, sunrise / solar noon /
 sunset, the Moon's phase and illumination, moonrise / moonset, and a 24-hour
-Sun-and-twilight timeline. It lives in a small panel below the menu bar, with a
-dashboard window and a menu-bar entry as fallbacks.
+Sun-and-twilight timeline. It docks to the MacBook notch: a Sun or Moon symbol
+sits beside the camera housing, and it expands into a card on hover or click. A
+dashboard window and a menu-bar entry are the fallbacks.
 
 ## Build and run
 
@@ -58,9 +59,12 @@ Soluna is a menu-bar utility (`LSUIElement`), so it has no Dock icon. At launch 
 shows only the menu-bar item and the notch panel; the dashboard window stays
 closed until you choose **Show Soluna**.
 
-A click on the compact panel expands it. The chevron collapses it. Settings has
-its own window, opened from the panel footer, the menu-bar menu or the Location
-settings card.
+On a notched Mac, hovering the Sun or Moon symbol beside the notch, or clicking
+it, expands the card; moving the pointer away collapses it. On a display without
+a notch, a click on the pill expands it. The card is a summary: the solar phase,
+the time, sunrise and sunset with the day's progress, then the Moon phase, its
+illumination and the next full Moon. The dashboard window and Settings open from
+the menu-bar menu.
 
 Menu-bar menu: Show Soluna, Location mode, Pause animations, Settings, Quit.
 
@@ -136,8 +140,14 @@ macOS offers no API to place a window inside the notch. Soluna therefore:
 
 - picks the display with a notch when one exists (`NSScreen.safeAreaInsets.top > 0`),
   otherwise the main display;
-- anchors the panel just below the menu bar, centred on that display, never over
-  the camera or the menu-bar items;
+- reads the camera housing from `auxiliaryTopLeftArea` and `auxiliaryTopRightArea`
+  (macOS 12+) and docks the window to the top edge, centred on the notch;
+- collapsed, shows only a Sun or Moon symbol in the menu bar just to the right of
+  the notch; hovering that symbol or clicking it expands the card, and leaving it
+  collapses the card again;
+- on a display without a notch, shows a small pill with the same symbol just below
+  the menu bar, centred on that display, and a click expands it;
+- never covers the camera;
 - uses a borderless, non-activating `NSPanel` at the status-bar level that joins
   all Spaces but stays out of full-screen Spaces;
 - moves the panel when the display configuration changes;
@@ -174,10 +184,9 @@ visible. No continuous animation loop runs.
 
 ## Known limitations
 
-- **Notch alignment is not verified on notched hardware.** The development machine
-  has external displays only (`safeAreaInsets.top == 0`), so the fallback position
-  (below the menu bar) is what was exercised. Check the panel on a MacBook with a
-  notch, and on a Mac without one.
+- **Notch alignment is checked on one MacBook with a notch only.** On that machine
+  the panel top edge sits on the camera housing and the panel is centred on it. A
+  Mac without a notch, and other notched models, are not verified by hand.
 - Rise and set times assume a standard horizon at sea level. Terrain, buildings
   and altitude are not modelled, so real times can differ by several minutes.
 - The Moon's position is geocentric; topocentric parallax is folded into the
@@ -185,7 +194,9 @@ visible. No continuous animation loop runs.
 - Timeline band edges are sampled every two minutes, so a boundary can be off by
   up to two minutes in the graphic (the text times are exact).
 - Manual location has no geocoding or search; enter coordinates directly.
-- The panel buttons and the expanded panel were not clicked by hand. Only the
-  rendered layout and the launch state were checked.
+- The notch panel was checked by hand on one notched MacBook: hovering the symbol
+  expands the card, leaving it collapses the card, and a click on the symbol also
+  expands it. The dashboard window, its buttons and the Settings window were not
+  clicked through.
 - "Start at login" was not registered: doing so would add a real login item to
   this Mac. Only the status read and the window flow were checked.

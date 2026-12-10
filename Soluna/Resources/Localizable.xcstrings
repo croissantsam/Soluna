@@ -209,22 +209,6 @@
         }
       }
     },
-    "Choose a location": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a location"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisir un lieu"
-          }
-        }
-      }
-    },
     "Choose a manual location": {
       "localizations": {
         "en": {
@@ -861,6 +845,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun géocodage n'est utilisé : saisissez les coordonnées vous-même. Les heures sont affichées dans le fuseau horaire de votre Mac."
+          }
+        }
+      }
+    },
+    "Day progress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day progress"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progression du jour"
+          }
+        }
+      }
+    },
+    "Next full moon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next full moon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochaine pleine lune"
           }
         }
       }

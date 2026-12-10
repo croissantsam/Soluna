@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Shared content for the dashboard window and the expanded notch panel.
+/// Content of the dashboard window. The notch card shows its own summary.
 struct DashboardView: View {
     @Environment(AppState.self) private var state
     var showsHeader = true

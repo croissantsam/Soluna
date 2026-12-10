@@ -5,15 +5,20 @@ import SwiftUI
 /// the way. All other code talks to this controller, not to the window.
 @MainActor
 final class NotchController {
-    static let compactSize = CGSize(width: 244, height: 38)
-    static let expandedSize = CGSize(width: 400, height: 588)
+    static let compactSize = CGSize(width: 56, height: 38)
+    static let expandedSize = CGSize(width: 400, height: 200)
+    /// Width of the Sun or Moon symbol shown beside the notch when collapsed.
+    static let symbolSize = CGSize(width: 30, height: 0)
+    /// Space between the notch and that symbol.
+    static let symbolGap: CGFloat = 6
 
     private let state: AppState
     private var panel: NotchPanel?
-    private var hostingView: NSHostingView<AnyView>?
-    private(set) var isExpanded = false
+    private var hostingView: PanelHostingView?
+    private var isExpanded: Bool { state.isPanelExpanded }
     private(set) var isVisible = false
     private var screenObserver: NSObjectProtocol?
+    private var collapseCheck: Task<Void, Never>?
 
     init(state: AppState) {
         self.state = state
@@ -54,16 +59,36 @@ final class NotchController {
     }
 
     func hide() {
+        collapseCheck?.cancel()
         setExpanded(false)
         panel?.orderOut(nil)
         isVisible = false
         state.setPanelVisible(false)
     }
 
+    /// Hover comes from the hosting view's tracking area. A window that resizes
+    /// can report one false exit, so a collapse waits a moment and then checks
+    /// where the pointer really is.
+    private func handleHover(_ inside: Bool) {
+        guard isVisible else { return }
+        guard !inside else {
+            collapseCheck?.cancel()
+            setExpanded(true)
+            return
+        }
+        guard state.isPanelExpanded else { return }
+        collapseCheck?.cancel()
+        collapseCheck = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled, let self, let frame = self.panel?.frame else { return }
+            guard !frame.contains(NSEvent.mouseLocation) else { return }
+            self.setExpanded(false)
+        }
+    }
+
     func setExpanded(_ expanded: Bool) {
-        guard expanded != isExpanded else { return }
-        isExpanded = expanded
-        rebuildContent()
+        guard expanded != state.isPanelExpanded else { return }
+        state.isPanelExpanded = expanded
         reposition(animated: true)
     }
 
@@ -74,15 +99,55 @@ final class NotchController {
 
     // MARK: - Internals
 
-    private var currentSize: CGSize {
-        isExpanded ? Self.expandedSize : Self.compactSize
+    /// Size of the whole window. On a notched display the window starts at the
+    /// top edge and holds the notch band, so the card below hangs from the notch.
+    private func currentSize(on screen: NSScreen) -> CGSize {
+        let notch = notchRect(on: screen)
+        guard notch.height > 0, notch.width > 0 else {
+            return isExpanded ? Self.expandedSize : Self.compactSize
+        }
+        guard isExpanded else {
+            return CGSize(width: Self.symbolSize.width, height: notch.height)
+        }
+        return CGSize(
+            width: max(Self.expandedSize.width, notch.width),
+            height: notch.height + Self.expandedSize.height
+        )
     }
 
     private func currentFrame(on screen: NSScreen) -> CGRect {
-        NotchGeometry.anchorFrame(
-            for: currentSize,
+        let notch = notchRect(on: screen)
+        let size = currentSize(on: screen)
+        if notch.height > 0, notch.width > 0, !isExpanded {
+            return NotchGeometry.besideNotchFrame(
+                for: size,
+                notch: notch,
+                screenFrame: screen.frame,
+                gap: Self.symbolGap
+            )
+        }
+        return NotchGeometry.anchorFrame(
+            for: size,
             screenFrame: screen.frame,
-            visibleFrame: screen.visibleFrame
+            visibleFrame: screen.visibleFrame,
+            notch: notch
+        )
+    }
+
+    /// Footprint of the camera housing, in screen coordinates. Empty on displays
+    /// without a notch and on macOS versions that report no auxiliary areas.
+    private func notchRect(on screen: NSScreen?) -> CGRect {
+        guard let screen, screen.safeAreaInsets.top > 0,
+              let left = screen.auxiliaryTopLeftArea,
+              let right = screen.auxiliaryTopRightArea,
+              right.minX > left.maxX
+        else { return .zero }
+        let height = screen.safeAreaInsets.top
+        return CGRect(
+            x: left.maxX,
+            y: screen.frame.maxY - height,
+            width: right.minX - left.maxX,
+            height: height
         )
     }
 
@@ -100,8 +165,11 @@ final class NotchController {
             return NotchPanel(contentRect: CGRect(origin: .zero, size: Self.compactSize))
         }
         let panel = NotchPanel(contentRect: currentFrame(on: screen))
-        let hosting = NSHostingView(rootView: makeContent())
-        hosting.frame = CGRect(origin: .zero, size: currentSize)
+        let hosting = PanelHostingView(rootView: makeContent())
+        hosting.onHoverChange = { [weak self] inside in
+            MainActor.assumeIsolated { self?.handleHover(inside) }
+        }
+        hosting.frame = CGRect(origin: .zero, size: currentSize(on: screen))
         hosting.autoresizingMask = [.width, .height]
         panel.contentView = hosting
         self.panel = panel
@@ -109,17 +177,12 @@ final class NotchController {
         return panel
     }
 
-    private func rebuildContent() {
-        hostingView?.rootView = makeContent()
-    }
-
     private func makeContent() -> AnyView {
         AnyView(
             NotchView(
                 state: state,
-                isExpanded: isExpanded,
-                onExpand: { [weak self] in self?.setExpanded(true) },
-                onCollapse: { [weak self] in self?.setExpanded(false) }
+                notchSize: notchRect(on: targetScreen()).size,
+                onExpand: { [weak self] in self?.setExpanded(true) }
             )
             .environment(state)
             .preferredColorScheme(.dark)

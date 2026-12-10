@@ -102,6 +102,56 @@ final class TimelineTests: XCTestCase {
         XCTAssertGreaterThan(frame.minY, 0)
     }
 
+    func testPanelIsDockedToTheNotchAndFollowsItsCentre() {
+        let screen = CGRect(x: 0, y: 0, width: 1710, height: 1107)
+        let visible = CGRect(x: 0, y: 0, width: 1710, height: 1073.5) // 33.5 pt notch band
+        let notch = CGRect(x: 762.5, y: 1073.5, width: 185, height: 33.5)
+        let size = CGSize(width: 400, height: 33.5 + 588)
+
+        let frame = NotchGeometry.anchorFrame(
+            for: size,
+            screenFrame: screen,
+            visibleFrame: visible,
+            notch: notch
+        )
+
+        XCTAssertEqual(frame.maxY, screen.maxY, accuracy: 0.5) // starts at the screen top
+        XCTAssertEqual(frame.midX, notch.midX, accuracy: 0.5)
+        XCTAssertEqual(frame.size, size)
+    }
+
+    func testSymbolSitsBesideTheNotchInTheMenuBar() {
+        let screen = CGRect(x: 0, y: 0, width: 1710, height: 1107)
+        let notch = CGRect(x: 762.5, y: 1073.5, width: 185, height: 33.5)
+        let size = CGSize(width: 30, height: 33.5)
+
+        let frame = NotchGeometry.besideNotchFrame(
+            for: size,
+            notch: notch,
+            screenFrame: screen,
+            gap: 6
+        )
+
+        XCTAssertEqual(frame.minX, notch.maxX + 6, accuracy: 0.5)
+        XCTAssertEqual(frame.maxY, notch.maxY, accuracy: 0.5) // same band as the notch
+        XCTAssertEqual(frame.height, notch.height, accuracy: 0.5)
+    }
+
+    func testSymbolMovesToTheLeftWhenTheRightSideIsFull() {
+        let screen = CGRect(x: 0, y: 0, width: 1000, height: 700)
+        let notch = CGRect(x: 900, y: 666.5, width: 90, height: 33.5)
+        let size = CGSize(width: 30, height: 33.5)
+
+        let frame = NotchGeometry.besideNotchFrame(
+            for: size,
+            notch: notch,
+            screenFrame: screen,
+            gap: 6
+        )
+
+        XCTAssertEqual(frame.maxX, notch.minX - 6, accuracy: 0.5)
+    }
+
     func testPanelStaysInsideASmallScreen() {
         let screen = CGRect(x: 0, y: 0, width: 1024, height: 640)
         let visible = CGRect(x: 0, y: 0, width: 1024, height: 610)

@@ -25,6 +25,21 @@ enum DisplayFormat {
         return date.formatted(style)
     }
 
+    /// Day of the month and the full month name, e.g. "24 December" or
+    /// "24 décembre". Used for the next full Moon, where a clock time is noise.
+    static func dayAndMonth(_ date: Date, timeZone: TimeZone) -> String {
+        let style = Date.FormatStyle(
+            date: .omitted,
+            time: .omitted,
+            locale: .current,
+            calendar: .current,
+            timeZone: timeZone
+        )
+        .month(.wide)
+        .day(.defaultDigits)
+        return date.formatted(style)
+    }
+
     static func interval(_ interval: DateInterval, timeZone: TimeZone) -> String {
         "\(time(interval.start, timeZone: timeZone)) – \(time(interval.end, timeZone: timeZone))"
     }

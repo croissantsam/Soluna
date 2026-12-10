@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Card container used by both the dashboard window and the expanded panel.
+/// Card container used by the dashboard window.
 struct PanelCard<Content: View>: View {
     let title: String
     let systemImage: String

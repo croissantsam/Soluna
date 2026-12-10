@@ -28,6 +28,9 @@ final class AppState {
 
     var panelController: NotchController?
     var settingsWindowController: SettingsWindowController?
+    /// Drives the notch panel layout. The view reads it, so the panel keeps its
+    /// identity and its hover tracking when it grows.
+    var isPanelExpanded = false
 
     private var clockTask: Task<Void, Never>?
     private var isRefreshing = false

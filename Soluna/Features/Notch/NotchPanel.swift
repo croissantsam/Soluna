@@ -12,6 +12,9 @@ final class NotchPanel: NSPanel {
         )
         isFloatingPanel = true
         level = .statusBar
+        // Hover on the collapsed symbol must reach the panel while another app is
+        // active, so mouse-moved events are accepted.
+        acceptsMouseMovedEvents = true
         // Join every Space, but do not appear over full-screen apps: without
         // `.fullScreenAuxiliary` macOS keeps the panel out of full-screen Spaces.
         collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
