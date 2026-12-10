@@ -39,7 +39,7 @@ struct GeneralSettingsView: View {
                 }
                 .pickerStyle(.menu)
 
-                Text("Soluna restarts to apply the language.")
+                Text("SoluNotch restarts to apply the language.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } header: {
@@ -48,7 +48,7 @@ struct GeneralSettingsView: View {
 
             Section {
                 Toggle(
-                    String(localized: "Start Soluna at login", comment: "Settings toggle"),
+                    String(localized: "Start SoluNotch at login", comment: "Settings toggle"),
                     isOn: Binding(
                         get: { state.loginItem.isEnabled },
                         set: { enabled in state.loginItem.setEnabled(enabled) }
@@ -56,7 +56,7 @@ struct GeneralSettingsView: View {
                 )
 
                 if state.loginItem.requiresApproval {
-                    Text("macOS needs your approval. Allow Soluna in System Settings, General, Login Items.")
+                    Text("macOS needs your approval. Allow SoluNotch in System Settings, General, Login Items.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -91,7 +91,7 @@ struct GeneralSettingsView: View {
             Section {
                 Toggle(String(localized: "Pause animations", comment: "Settings toggle"), isOn: $settings.pauseAnimations)
                 Toggle(
-                    String(localized: "Show Soluna in the notch", comment: "Settings toggle"),
+                    String(localized: "Show SoluNotch in the notch", comment: "Settings toggle"),
                     isOn: Binding(
                         get: { settings.showNotchPanel },
                         set: { value in
@@ -100,7 +100,7 @@ struct GeneralSettingsView: View {
                         }
                     )
                 )
-                Text("Soluna places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps.")
+                Text("SoluNotch places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } header: {
@@ -112,7 +112,7 @@ struct GeneralSettingsView: View {
         // The app quits only when the new copy starts. If it does not, the user
         // keeps this window and can try again or open the app by hand.
         .alert(
-            String(localized: "Soluna could not restart", comment: "Language restart alert title"),
+            String(localized: "SoluNotch could not restart", comment: "Language restart alert title"),
             isPresented: Binding(
                 get: { state.languageRestartFailed },
                 set: { presented in
@@ -127,7 +127,7 @@ struct GeneralSettingsView: View {
                 state.dismissLanguageRestartFailure()
             }
         } message: {
-            Text("Quit Soluna, then open it again to use the new language.")
+            Text("Quit SoluNotch, then open it again to use the new language.")
         }
         // macOS can change the login item while the app is open, so read the
         // status again each time this tab appears.
@@ -147,7 +147,7 @@ struct AboutSettingsView: View {
             Image(systemName: "moon.stars.fill")
                 .font(.system(size: 34))
                 .foregroundStyle(Palette.silver)
-            Text("Soluna")
+            Text("SoluNotch")
                 .font(.system(size: 20, weight: .semibold, design: .rounded))
             Text(String(localized: "A little universe in your notch.", comment: "App tagline"))
                 .font(.callout)
@@ -156,7 +156,7 @@ struct AboutSettingsView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Divider().padding(.vertical, 6)
-            Text("Sun and Moon positions are calculated on this Mac with published formulae. Soluna needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.")
+            Text("Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

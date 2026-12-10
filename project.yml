@@ -23,7 +23,9 @@ targets:
       - path: Soluna
     settings:
       base:
-        PRODUCT_NAME: Soluna
+        PRODUCT_NAME: SoluNotch
+        # The module keeps its old name so the tests and type names do not change.
+        PRODUCT_MODULE_NAME: Soluna
         PRODUCT_BUNDLE_IDENTIFIER: app.soluna.Soluna
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Soluna/Resources/Info.plist
@@ -44,7 +46,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.soluna.SolunaTests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Soluna.app/Contents/MacOS/Soluna"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SoluNotch.app/Contents/MacOS/SoluNotch"
         BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   Soluna:

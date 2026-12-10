@@ -1961,58 +1961,58 @@
         }
       }
     },
-    "Quit Soluna": {
+    "Quit SoluNotch": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit Soluna"
+            "value": "Quit SoluNotch"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salir de Soluna"
+            "value": "Salir de SoluNotch"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitter Soluna"
+            "value": "Quitter SoluNotch"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaを終了"
+            "value": "SoluNotchを終了"
           }
         }
       }
     },
-    "Quit Soluna, then open it again to use the new language.": {
+    "Quit SoluNotch, then open it again to use the new language.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit Soluna, then open it again to use the new language."
+            "value": "Quit SoluNotch, then open it again to use the new language."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sal de Soluna y vuelve a abrirla para usar el idioma nuevo."
+            "value": "Sal de SoluNotch y vuelve a abrirla para usar el idioma nuevo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quittez Soluna, puis ouvrez-la à nouveau pour utiliser la nouvelle langue."
+            "value": "Quittez SoluNotch, puis ouvrez-la à nouveau pour utiliser la nouvelle langue."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaを終了して開き直すと、新しい言語が使えます。"
+            "value": "SoluNotchを終了して開き直すと、新しい言語が使えます。"
           }
         }
       }
@@ -2101,58 +2101,58 @@
         }
       }
     },
-    "Show Soluna": {
+    "Show SoluNotch": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Soluna"
+            "value": "Show SoluNotch"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar Soluna"
+            "value": "Mostrar SoluNotch"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher Soluna"
+            "value": "Afficher SoluNotch"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaを表示"
+            "value": "SoluNotchを表示"
           }
         }
       }
     },
-    "Show Soluna in the notch": {
+    "Show SoluNotch in the notch": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Soluna in the notch"
+            "value": "Show SoluNotch in the notch"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar Soluna en el notch"
+            "value": "Mostrar SoluNotch en el notch"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher Soluna dans l'encoche"
+            "value": "Afficher SoluNotch dans l'encoche"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ノッチにSolunaを表示"
+            "value": "ノッチにSoluNotchを表示"
           }
         }
       }
@@ -2185,198 +2185,198 @@
         }
       }
     },
-    "Soluna restarts to apply the language.": {
+    "SoluNotch restarts to apply the language.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna restarts to apply the language."
+            "value": "SoluNotch restarts to apply the language."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna se reinicia para aplicar el idioma."
+            "value": "SoluNotch se reinicia para aplicar el idioma."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna redémarre pour appliquer la langue."
+            "value": "SoluNotch redémarre pour appliquer la langue."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "言語を適用するためSolunaを再起動します。"
+            "value": "言語を適用するためSoluNotchを再起動します。"
           }
         }
       }
     },
-    "Soluna Settings": {
+    "SoluNotch Settings": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna Settings"
+            "value": "SoluNotch Settings"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustes de Soluna"
+            "value": "Ajustes de SoluNotch"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages de Soluna"
+            "value": "Réglages de SoluNotch"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaの設定"
+            "value": "SoluNotchの設定"
           }
         }
       }
     },
-    "Soluna asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards.": {
+    "SoluNotch asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards."
+            "value": "SoluNotch asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna pide la ubicación solo cuando eliges Automático. Las coordenadas nunca salen de este Mac y la astronomía funciona sin conexión después."
+            "value": "SoluNotch pide la ubicación solo cuando eliges Automático. Las coordenadas nunca salen de este Mac y la astronomía funciona sin conexión después."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna demande la position uniquement si vous choisissez Automatique. Les coordonnées ne quittent jamais ce Mac et l'astronomie fonctionne ensuite hors ligne."
+            "value": "SoluNotch demande la position uniquement si vous choisissez Automatique. Les coordonnées ne quittent jamais ce Mac et l'astronomie fonctionne ensuite hors ligne."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaが位置情報を求めるのは「自動」を選んだときだけです。座標がこのMacの外に出ることはなく、その後はオフラインでも計算できます。"
+            "value": "SoluNotchが位置情報を求めるのは「自動」を選んだときだけです。座標がこのMacの外に出ることはなく、その後はオフラインでも計算できます。"
           }
         }
       }
     },
-    "Soluna could not restart": {
+    "SoluNotch could not restart": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna could not restart"
+            "value": "SoluNotch could not restart"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna no pudo reiniciarse"
+            "value": "SoluNotch no pudo reiniciarse"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna n'a pas pu redémarrer"
+            "value": "SoluNotch n'a pas pu redémarrer"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaを再起動できませんでした"
+            "value": "SoluNotchを再起動できませんでした"
           }
         }
       }
     },
-    "Soluna places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps.": {
+    "SoluNotch places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps."
+            "value": "SoluNotch places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna coloca su panel justo debajo de la barra de menús, centrado en la pantalla. Nunca cubre la cámara y no aparece en apps a pantalla completa."
+            "value": "SoluNotch coloca su panel justo debajo de la barra de menús, centrado en la pantalla. Nunca cubre la cámara y no aparece en apps a pantalla completa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna place son panneau juste sous la barre des menus, au centre de l'écran. Il ne couvre jamais la caméra et reste hors des apps en plein écran."
+            "value": "SoluNotch place son panneau juste sous la barre des menus, au centre de l'écran. Il ne couvre jamais la caméra et reste hors des apps en plein écran."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaはパネルをメニューバーのすぐ下、画面の中央に置きます。カメラを覆うことはなく、フルスクリーンのアプリには表示されません。"
+            "value": "SoluNotchはパネルをメニューバーのすぐ下、画面の中央に置きます。カメラを覆うことはなく、フルスクリーンのアプリには表示されません。"
           }
         }
       }
     },
-    "Soluna uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.": {
+    "SoluNotch uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac."
+            "value": "SoluNotch uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna usa tu ubicación para calcular las horas del Sol y la Luna. Tus coordenadas permanecen en este Mac."
+            "value": "SoluNotch usa tu ubicación para calcular las horas del Sol y la Luna. Tus coordenadas permanecen en este Mac."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soluna utilise votre position pour calculer les heures du Soleil et de la Lune. Vos coordonnées restent sur ce Mac."
+            "value": "SoluNotch utilise votre position pour calculer les heures du Soleil et de la Lune. Vos coordonnées restent sur ce Mac."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solunaは太陽と月の時刻を計算するために位置情報を使います。座標はこのMac内に留まります。"
+            "value": "SoluNotchは太陽と月の時刻を計算するために位置情報を使います。座標はこのMac内に留まります。"
           }
         }
       }
     },
-    "Start Soluna at login": {
+    "Start SoluNotch at login": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start Soluna at login"
+            "value": "Start SoluNotch at login"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir Soluna al iniciar sesión"
+            "value": "Abrir SoluNotch al iniciar sesión"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lancer Soluna à l'ouverture de session"
+            "value": "Lancer SoluNotch à l'ouverture de session"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ログイン時にSolunaを開く"
+            "value": "ログイン時にSoluNotchを開く"
           }
         }
       }
@@ -2437,30 +2437,30 @@
         }
       }
     },
-    "Sun and Moon positions are calculated on this Mac with published formulae. Soluna needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.": {
+    "Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sun and Moon positions are calculated on this Mac with published formulae. Soluna needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled."
+            "value": "Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las posiciones del Sol y la Luna se calculan en este Mac con fórmulas publicadas. Soluna no necesita cuenta ni conexión. Las horas de salida y puesta son estimaciones para un horizonte estándar; no se modelan el terreno ni la altitud reales."
+            "value": "Las posiciones del Sol y la Luna se calculan en este Mac con fórmulas publicadas. SoluNotch no necesita cuenta ni conexión. Las horas de salida y puesta son estimaciones para un horizonte estándar; no se modelan el terreno ni la altitud reales."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les positions du Soleil et de la Lune sont calculées sur ce Mac avec des formules publiées. Soluna ne demande ni compte ni connexion. Les heures de lever et de coucher sont des estimations pour un horizon standard ; le relief et l'altitude réels ne sont pas pris en compte."
+            "value": "Les positions du Soleil et de la Lune sont calculées sur ce Mac avec des formules publiées. SoluNotch ne demande ni compte ni connexion. Les heures de lever et de coucher sont des estimations pour un horizon standard ; le relief et l'altitude réels ne sont pas pris en compte."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "太陽と月の位置は、公開された計算式でこのMac上で計算します。Solunaにアカウントもネットワーク接続も不要です。出没時刻は標準的な地平線での推定値で、実際の地形や標高は考慮しません。"
+            "value": "太陽と月の位置は、公開された計算式でこのMac上で計算します。SoluNotchにアカウントもネットワーク接続も不要です。出没時刻は標準的な地平線での推定値で、実際の地形や標高は考慮しません。"
           }
         }
       }
@@ -3165,30 +3165,30 @@
         }
       }
     },
-    "macOS needs your approval. Allow Soluna in System Settings, General, Login Items.": {
+    "macOS needs your approval. Allow SoluNotch in System Settings, General, Login Items.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS needs your approval. Allow Soluna in System Settings, General, Login Items."
+            "value": "macOS needs your approval. Allow SoluNotch in System Settings, General, Login Items."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS necesita tu aprobación. Permite Soluna en Ajustes del Sistema, General, Ítems de inicio."
+            "value": "macOS necesita tu aprobación. Permite SoluNotch en Ajustes del Sistema, General, Ítems de inicio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS demande votre autorisation. Autorisez Soluna dans Réglages Système, Général, Ouverture."
+            "value": "macOS demande votre autorisation. Autorisez SoluNotch dans Réglages Système, Général, Ouverture."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOSの承認が必要です。システム設定の「一般」→「ログイン項目」でSolunaを許可してください。"
+            "value": "macOSの承認が必要です。システム設定の「一般」→「ログイン項目」でSoluNotchを許可してください。"
           }
         }
       }

@@ -33,7 +33,7 @@ final class SettingsWindowController {
             backing: .buffered,
             defer: false
         )
-        window.title = String(localized: "Soluna Settings", comment: "Settings window title")
+        window.title = String(localized: "SoluNotch Settings", comment: "Settings window title")
         window.contentView = hosting
         window.isReleasedWhenClosed = false
         window.center()

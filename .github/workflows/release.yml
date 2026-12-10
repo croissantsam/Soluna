@@ -111,21 +111,21 @@ jobs:
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             ${signing[@]+"${signing[@]}"}
 
-          app="$RUNNER_TEMP/Soluna.xcarchive/Products/Applications/Soluna.app"
+          app="$RUNNER_TEMP/Soluna.xcarchive/Products/Applications/SoluNotch.app"
           test -d "$app"
           mkdir -p "$RUNNER_TEMP/dist"
-          ditto "$app" "$RUNNER_TEMP/dist/Soluna.app"
+          ditto "$app" "$RUNNER_TEMP/dist/SoluNotch.app"
 
-          codesign --verify --deep --strict "$RUNNER_TEMP/dist/Soluna.app"
-          lipo -archs "$RUNNER_TEMP/dist/Soluna.app/Contents/MacOS/Soluna"
+          codesign --verify --deep --strict "$RUNNER_TEMP/dist/SoluNotch.app"
+          lipo -archs "$RUNNER_TEMP/dist/SoluNotch.app/Contents/MacOS/SoluNotch"
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" \
-            "$RUNNER_TEMP/dist/Soluna.app/Contents/Info.plist"
+            "$RUNNER_TEMP/dist/SoluNotch.app/Contents/Info.plist"
 
       - name: Notarize and staple
         if: env.SIGNING_CERTIFICATE != '' && env.APPLE_APP_PASSWORD != ''
         run: |
           set -euo pipefail
-          app="$RUNNER_TEMP/dist/Soluna.app"
+          app="$RUNNER_TEMP/dist/SoluNotch.app"
           ditto -c -k --keepParent "$app" "$RUNNER_TEMP/notarize.zip"
           xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" \
             --apple-id "$APPLE_ID" \
@@ -142,9 +142,9 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          name="Soluna-$VERSION-macOS.zip"
+          name="SoluNotch-$VERSION-macOS.zip"
           ditto -c -k --sequesterRsrc --keepParent \
-            "$RUNNER_TEMP/dist/Soluna.app" "$RUNNER_TEMP/dist/$name"
+            "$RUNNER_TEMP/dist/SoluNotch.app" "$RUNNER_TEMP/dist/$name"
           shasum -a 256 "$RUNNER_TEMP/dist/$name"
           echo "path=$RUNNER_TEMP/dist/$name" >> "$GITHUB_OUTPUT"
 
@@ -157,16 +157,16 @@ jobs:
           set -euo pipefail
           notes="$RUNNER_TEMP/notes.md"
           {
-            echo "Soluna $VERSION for macOS 15 or later."
+            echo "SoluNotch $VERSION for macOS 15 or later."
             echo "Universal build: Apple Silicon and Intel."
             echo
             if [[ -n "${SIGNING_CERTIFICATE:-}" && -n "${APPLE_APP_PASSWORD:-}" ]]; then
-              echo "Signed with a Developer ID and notarized by Apple. Unzip the download and move Soluna to Applications."
+              echo "Signed with a Developer ID and notarized by Apple. Unzip the download and move SoluNotch to Applications."
             else
-              echo "This build is signed ad hoc, not notarized. macOS warns on the first launch. Unzip the download, move Soluna to Applications, then run:"
+              echo "This build is signed ad hoc, not notarized. macOS warns on the first launch. Unzip the download, move SoluNotch to Applications, then run:"
               echo
               echo '```sh'
-              echo 'xattr -dr com.apple.quarantine /Applications/Soluna.app'
+              echo 'xattr -dr com.apple.quarantine /Applications/SoluNotch.app'
               echo '```'
             fi
           } > "$notes"

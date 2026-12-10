@@ -11,9 +11,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Soluna</string>
+	<string>SoluNotch</string>
 	<key>CFBundleDisplayName</key>
-	<string>Soluna</string>
+	<string>SoluNotch</string>
 	<key>CFBundleIconName</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
@@ -33,9 +33,9 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocationUsageDescription</key>
-	<string>Soluna uses your location to calculate Sun and Moon times for where you are. Coordinates stay on this Mac.</string>
+	<string>SoluNotch uses your location to calculate Sun and Moon times for where you are. Coordinates stay on this Mac.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Soluna uses your location to calculate Sun and Moon times for where you are. Coordinates stay on this Mac.</string>
+	<string>SoluNotch uses your location to calculate Sun and Moon times for where you are. Coordinates stay on this Mac.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string></string>
 </dict>

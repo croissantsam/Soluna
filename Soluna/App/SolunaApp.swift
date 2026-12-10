@@ -8,7 +8,7 @@ struct SolunaApp: App {
     var body: some Scene {
         // A menu-bar utility: nothing but the menu-bar item and the panel at
         // launch. The dashboard window opens only on request.
-        Window("Soluna", id: "dashboard") {
+        Window("SoluNotch", id: "dashboard") {
             DashboardWindowView()
                 .environment(state)
                 .preferredColorScheme(.dark)
@@ -21,7 +21,7 @@ struct SolunaApp: App {
                 .environment(state)
         } label: {
             Image(systemName: "moon.stars.fill")
-                .accessibilityLabel(Text("Soluna"))
+                .accessibilityLabel(Text("SoluNotch"))
         }
         .menuBarExtraStyle(.menu)
     }

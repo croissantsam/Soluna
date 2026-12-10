@@ -1,4 +1,4 @@
-# Soluna
+# SoluNotch
 
 *A little universe in your notch.*
 
@@ -11,7 +11,8 @@ dashboard window and a menu-bar entry are the fallbacks.
 ## Install with Homebrew
 
 This repository is also a Homebrew tap. Its cask `Casks/soluna.rb` installs the
-latest release:
+latest release. The repository and the tap keep the old name Soluna; the app is
+called SoluNotch.
 
 ```sh
 brew tap croissantsam/soluna https://github.com/croissantsam/Soluna
@@ -23,11 +24,11 @@ The build is signed ad hoc, not notarized, so macOS may block the first launch.
 Clear the flag once:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/Soluna.app
+xattr -dr com.apple.quarantine /Applications/SoluNotch.app
 ```
 
 Update with `brew upgrade --cask soluna`. Each new release needs the new
-`version` and `sha256` in `Casks/soluna.rb`.
+`version`, `sha256`, zip name and app name in `Casks/soluna.rb`.
 
 ## Build and run
 
@@ -51,7 +52,7 @@ GitHub Actions builds and publishes the app: `.github/workflows/release.yml`.
 
 The job installs XcodeGen, builds a universal Release archive (Apple Silicon and
 Intel) on a macOS 15 runner, checks the signature and the architectures, zips
-`Soluna.app`, and creates the GitHub release with generated notes. The tag gives
+`SoluNotch.app`, and creates the GitHub release with generated notes. The tag gives
 `CFBundleShortVersionString`, the run number gives `CFBundleVersion`. If the
 release for that tag exists, the zip is replaced.
 
@@ -71,14 +72,14 @@ blocks the first launch of the download, so the release notes give the command
 that clears it:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/Soluna.app
+xattr -dr com.apple.quarantine /Applications/SoluNotch.app
 ```
 
 ## Launch and windows
 
-Soluna is a menu-bar utility (`LSUIElement`), so it has no Dock icon. At launch it
+SoluNotch is a menu-bar utility (`LSUIElement`), so it has no Dock icon. At launch it
 shows only the menu-bar item and the notch panel; the dashboard window stays
-closed until you choose **Show Soluna**.
+closed until you choose **Show SoluNotch**.
 
 On a notched Mac, moving the pointer onto the notch itself (or onto the Sun or
 Moon symbol beside it), or clicking there, expands the card; moving the pointer
@@ -90,15 +91,15 @@ night (silver). The Moon and the day timeline live in the dashboard window, whic
 opens from
 the menu-bar menu.
 
-Menu-bar menu: Show Soluna, Location mode, Pause animations, Settings, Quit.
+Menu-bar menu: Show SoluNotch, Location mode, Pause animations, Settings, Quit.
 
 The interface ships in English, French, Spanish and Japanese. General, at the top,
-holds a Language picker: System, or one of the four. Soluna restarts to apply the
-choice. Settings has three tabs: Location, General, About. General holds "Start Soluna
+holds a Language picker: System, or one of the four. SoluNotch restarts to apply the
+choice. Settings has three tabs: Location, General, About. General holds "Start SoluNotch
 at login" (off by default, built on `SMAppService`), notifications, pause
 animations and the notch panel switch. macOS is the source of truth for the
 login item: the switch reads the status again each time the tab opens, and if
-macOS asks for approval, allow Soluna in System Settings, General, Login Items.
+macOS asks for approval, allow SoluNotch in System Settings, General, Login Items.
 
 ## Plan and status
 
@@ -162,7 +163,7 @@ set today", "Below horizon all day" or "Moon does not rise today".
 
 ## Panel placement and fallback
 
-macOS offers no API to place a window inside the notch. Soluna therefore:
+macOS offers no API to place a window inside the notch. SoluNotch therefore:
 
 - picks the display with a notch when one exists (`NSScreen.safeAreaInsets.top > 0`),
   otherwise the main display;

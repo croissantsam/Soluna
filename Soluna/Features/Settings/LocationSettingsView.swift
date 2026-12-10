@@ -40,7 +40,7 @@ struct LocationSettingsView: View {
             } header: {
                 Text(String(localized: "Location", comment: "Settings section"))
             } footer: {
-                Text("Soluna asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards.")
+                Text("SoluNotch asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -8,7 +8,7 @@ struct MenuBarMenuView: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button(String(localized: "Show Soluna", comment: "Menu item")) {
+        Button(String(localized: "Show SoluNotch", comment: "Menu item")) {
             openWindow(id: "dashboard")
             NSApp.activate()
         }
@@ -54,7 +54,7 @@ struct MenuBarMenuView: View {
 
         Divider()
 
-        Button(String(localized: "Quit Soluna", comment: "Menu item")) {
+        Button(String(localized: "Quit SoluNotch", comment: "Menu item")) {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")

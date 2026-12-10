@@ -26,12 +26,12 @@ final class SettingsWindowTests: XCTestCase {
         let controller = SettingsWindowController(state: state)
 
         controller.show()
-        let first = NSApp.windows.filter { $0.title == "Soluna Settings" }
+        let first = NSApp.windows.filter { $0.title == "SoluNotch Settings" }
         XCTAssertEqual(first.count, 1)
         XCTAssertNotNil(first.first?.contentView)
 
         controller.show()
-        let second = NSApp.windows.filter { $0.title == "Soluna Settings" }
+        let second = NSApp.windows.filter { $0.title == "SoluNotch Settings" }
         XCTAssertEqual(second.count, 1, "Settings must reuse one window, not stack new ones")
 
         second.first?.close()

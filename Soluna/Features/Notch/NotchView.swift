@@ -127,7 +127,7 @@ struct NotchView: View {
     private var consentSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle(String(localized: "Location", comment: "Card title"))
-            Text("Soluna uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.")
+            Text("SoluNotch uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.")
                 .font(.system(size: 12))
                 .foregroundStyle(Palette.primaryText)
                 .fixedSize(horizontal: false, vertical: true)

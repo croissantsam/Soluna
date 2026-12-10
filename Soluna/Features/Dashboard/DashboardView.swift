@@ -29,7 +29,7 @@ struct DashboardView: View {
     private var header: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("Soluna")
+                Text("SoluNotch")
                     .font(.system(size: 19, weight: .semibold, design: .rounded))
                     .foregroundStyle(Palette.primaryText)
                 Text(String(localized: "A little universe in your notch.", comment: "App tagline"))
@@ -69,7 +69,7 @@ struct DashboardView: View {
     private var consentCard: some View {
         PanelCard(title: String(localized: "Location", comment: "Card title"), systemImage: "location") {
             VStack(alignment: .leading, spacing: 9) {
-                Text("Soluna uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.")
+                Text("SoluNotch uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.")
                     .font(.system(size: 12))
                     .foregroundStyle(Palette.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
