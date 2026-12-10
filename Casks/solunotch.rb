@@ -1,6 +1,6 @@
 cask "solunotch" do
-  version "1.0.4"
-  sha256 "8e0ce78e8ffaec53cd9d062741de144c1604d41b0b411c2324c6c91ba7958bdf"
+  version "1.0.5"
+  sha256 "f7a2f76a8c96a4461bc3aa3c4a811178434373ce4c9f42df3e0a6b88e98c32a0"
 
   url "https://github.com/croissantsam/Soluna/releases/download/v#{version}/SoluNotch-#{version}-macOS.zip"
   name "SoluNotch"
