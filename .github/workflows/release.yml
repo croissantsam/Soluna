@@ -16,11 +16,11 @@ concurrency:
 jobs:
   release:
     name: Build and publish
-    # macOS 15 image: Xcode 16, Apple Silicon, and much shorter queues than the
-    # macOS 26 image, which often failed to hand over a runner at all. The app
-    # targets macOS 15 and uses no API newer than that SDK. Either image builds
-    # it; this one actually runs.
-    runs-on: macos-15
+    # macOS 15 Intel image: Xcode 16, and its own pool of runners. The arm64
+    # image (macos-15) often stays queued for 15 minutes and then fails to hand
+    # over a runner at all. The app targets macOS 15 and is built universal, so
+    # an Intel runner builds it the same way.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       SIGNING_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}

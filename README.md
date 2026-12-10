@@ -10,14 +10,14 @@ dashboard window and a menu-bar entry are the fallbacks.
 
 ## Install with Homebrew
 
-This repository is also a Homebrew tap. Its cask `Casks/soluna.rb` installs the
-latest release. The repository and the tap keep the old name Soluna; the app is
-called SoluNotch.
+This repository is also a Homebrew tap. Its cask `Casks/solunotch.rb` installs
+the latest release. The repository and the tap keep the old name Soluna; the app
+is called SoluNotch.
 
 ```sh
 brew tap croissantsam/soluna https://github.com/croissantsam/Soluna
 brew trust croissantsam/soluna
-brew install --cask soluna
+brew install --cask solunotch
 ```
 
 The build is signed ad hoc, not notarized, so macOS may block the first launch.
@@ -27,8 +27,8 @@ Clear the flag once:
 xattr -dr com.apple.quarantine /Applications/SoluNotch.app
 ```
 
-Update with `brew upgrade --cask soluna`. Each new release needs the new
-`version`, `sha256`, zip name and app name in `Casks/soluna.rb`.
+Update with `brew upgrade --cask solunotch`. Each new release needs the new
+`version` and `sha256` in `Casks/solunotch.rb`.
 
 ## Build and run
 
@@ -51,7 +51,8 @@ GitHub Actions builds and publishes the app: `.github/workflows/release.yml`.
   `project.yml`.
 
 The job installs XcodeGen, builds a universal Release archive (Apple Silicon and
-Intel) on a macOS 15 runner, checks the signature and the architectures, zips
+Intel) on a macOS 15 Intel runner, checks the signature and the architectures,
+zips
 `SoluNotch.app`, and creates the GitHub release with generated notes. The tag gives
 `CFBundleShortVersionString`, the run number gives `CFBundleVersion`. If the
 release for that tag exists, the zip is replaced.
