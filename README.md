@@ -59,9 +59,11 @@ Soluna is a menu-bar utility (`LSUIElement`), so it has no Dock icon. At launch 
 shows only the menu-bar item and the notch panel; the dashboard window stays
 closed until you choose **Show Soluna**.
 
-On a notched Mac, hovering the Sun or Moon symbol beside the notch, or clicking
-it, expands the card; moving the pointer away collapses it. On a display without
-a notch, a click on the pill expands it. The card is a summary: the solar phase,
+On a notched Mac, moving the pointer onto the notch itself (or onto the Sun or
+Moon symbol beside it), or clicking there, expands the card; moving the pointer
+away collapses it. The open card starts at the top edge of the screen and is
+pure black, so it reads as the notch growing downward. On a display without a
+notch, a click on the pill expands it. The card is a summary: the solar phase,
 the time, sunrise and sunset with the day's progress, then the Moon phase, its
 illumination and the next full Moon. The dashboard window and Settings open from
 the menu-bar menu.
@@ -142,14 +144,15 @@ macOS offers no API to place a window inside the notch. Soluna therefore:
   otherwise the main display;
 - reads the camera housing from `auxiliaryTopLeftArea` and `auxiliaryTopRightArea`
   (macOS 12+) and docks the window to the top edge, centred on the notch;
-- collapsed, shows only a Sun or Moon symbol in the menu bar just to the right of
-  the notch; hovering that symbol or clicking it expands the card, and leaving it
+- collapsed, one window holds the notch and the Sun or Moon symbol to its right,
+  so the pointer opens the card from anywhere on the camera housing; leaving it
   collapses the card again;
 - on a display without a notch, shows a small pill with the same symbol just below
   the menu bar, centred on that display, and a click expands it;
 - never covers the camera;
-- uses a borderless, non-activating `NSPanel` at the status-bar level that joins
-  all Spaces but stays out of full-screen Spaces;
+- uses a borderless, non-activating `NSPanel` one level above the status bar (the
+  macOS 26 menu bar has its own window at that level, which would hide the panel
+  from the mouse), joining all Spaces but staying out of full-screen Spaces;
 - moves the panel when the display configuration changes;
 - always provides the menu-bar entry as a complete fallback.
 

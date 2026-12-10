@@ -107,7 +107,10 @@ final class NotchController {
             return isExpanded ? Self.expandedSize : Self.compactSize
         }
         guard isExpanded else {
-            return CGSize(width: Self.symbolSize.width, height: notch.height)
+            return CGSize(
+                width: notch.width + Self.symbolGap + Self.symbolSize.width,
+                height: notch.height
+            )
         }
         return CGSize(
             width: max(Self.expandedSize.width, notch.width),
@@ -119,11 +122,10 @@ final class NotchController {
         let notch = notchRect(on: screen)
         let size = currentSize(on: screen)
         if notch.height > 0, notch.width > 0, !isExpanded {
-            return NotchGeometry.besideNotchFrame(
+            return NotchGeometry.collapsedFrame(
                 for: size,
                 notch: notch,
-                screenFrame: screen.frame,
-                gap: Self.symbolGap
+                screenFrame: screen.frame
             )
         }
         return NotchGeometry.anchorFrame(

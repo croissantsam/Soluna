@@ -120,36 +120,28 @@ final class TimelineTests: XCTestCase {
         XCTAssertEqual(frame.size, size)
     }
 
-    func testSymbolSitsBesideTheNotchInTheMenuBar() {
+    func testCollapsedWindowCoversTheNotchAndTheSymbol() {
         let screen = CGRect(x: 0, y: 0, width: 1710, height: 1107)
         let notch = CGRect(x: 762.5, y: 1073.5, width: 185, height: 33.5)
-        let size = CGSize(width: 30, height: 33.5)
+        let size = CGSize(width: 185 + 6 + 30, height: 33.5)
 
-        let frame = NotchGeometry.besideNotchFrame(
-            for: size,
-            notch: notch,
-            screenFrame: screen,
-            gap: 6
-        )
+        let frame = NotchGeometry.collapsedFrame(for: size, notch: notch, screenFrame: screen)
 
-        XCTAssertEqual(frame.minX, notch.maxX + 6, accuracy: 0.5)
+        XCTAssertEqual(frame.minX, notch.minX, accuracy: 0.5) // starts at the notch
+        XCTAssertEqual(frame.maxX, notch.maxX + 36, accuracy: 0.5) // ends past the symbol
         XCTAssertEqual(frame.maxY, notch.maxY, accuracy: 0.5) // same band as the notch
         XCTAssertEqual(frame.height, notch.height, accuracy: 0.5)
     }
 
-    func testSymbolMovesToTheLeftWhenTheRightSideIsFull() {
+    func testCollapsedWindowStaysOnScreenWhenTheNotchIsNearTheEdge() {
         let screen = CGRect(x: 0, y: 0, width: 1000, height: 700)
         let notch = CGRect(x: 900, y: 666.5, width: 90, height: 33.5)
-        let size = CGSize(width: 30, height: 33.5)
+        let size = CGSize(width: 90 + 6 + 30, height: 33.5)
 
-        let frame = NotchGeometry.besideNotchFrame(
-            for: size,
-            notch: notch,
-            screenFrame: screen,
-            gap: 6
-        )
+        let frame = NotchGeometry.collapsedFrame(for: size, notch: notch, screenFrame: screen)
 
-        XCTAssertEqual(frame.maxX, notch.minX - 6, accuracy: 0.5)
+        XCTAssertLessThanOrEqual(frame.maxX, screen.maxX)
+        XCTAssertEqual(frame.width, size.width, accuracy: 0.5)
     }
 
     func testPanelStaysInsideASmallScreen() {

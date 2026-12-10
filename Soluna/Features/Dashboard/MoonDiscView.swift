@@ -103,6 +103,6 @@ struct MoonDiscView: View {
         }
     }
     .padding()
-    .background(Palette.backgroundBottom)
+    .background(Palette.background)
 }
 #endif

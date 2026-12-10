@@ -11,7 +11,10 @@ final class NotchPanel: NSPanel {
             defer: false
         )
         isFloatingPanel = true
-        level = .statusBar
+        // One step above the menu bar. macOS 26 draws the menu bar with its own
+        // full-width window at `.statusBar`; a panel at the same level sits below
+        // it and never receives the mouse. A higher level keeps hover working.
+        level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
         // Hover on the collapsed symbol must reach the panel while another app is
         // active, so mouse-moved events are accepted.
         acceptsMouseMovedEvents = true
@@ -20,7 +23,9 @@ final class NotchPanel: NSPanel {
         collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
         backgroundColor = .clear
         isOpaque = false
-        hasShadow = true
+        // No shadow and no outline: the black card must meet the screen edge and
+        // the notch without a visible border.
+        hasShadow = false
         hidesOnDeactivate = false
         isMovableByWindowBackground = false
         becomesKeyOnlyIfNeeded = true

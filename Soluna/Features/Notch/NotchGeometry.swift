@@ -49,21 +49,20 @@ enum NotchGeometry {
         return CGRect(x: x, y: y, width: width, height: height)
     }
 
-    /// Frame for a small element that sits in the menu bar beside the notch, at
-    /// the same height as the notch. Uses the right side, and the left side when
-    /// the right one has no room.
-    static func besideNotchFrame(
+    /// Frame for the collapsed panel. It starts at the left edge of the notch and
+    /// reaches past the notch, so the pointer opens the panel from anywhere on the
+    /// camera housing. Its invisible part covers only the notch itself.
+    static func collapsedFrame(
         for size: CGSize,
         notch: CGRect,
-        screenFrame: CGRect,
-        gap: CGFloat
+        screenFrame: CGRect
     ) -> CGRect {
         let height = min(size.height, notch.height)
         let y = notch.maxY - height
-        var x = notch.maxX + gap
+        var x = notch.minX
         if x + size.width > screenFrame.maxX {
-            x = notch.minX - gap - size.width
+            x = screenFrame.maxX - size.width
         }
-        return CGRect(x: x, y: y, width: size.width, height: height)
+        return CGRect(x: x, y: y, width: min(size.width, screenFrame.width), height: height)
     }
 }

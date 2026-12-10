@@ -37,19 +37,17 @@ struct NotchView: View {
         Group {
             if isExpanded {
                 VStack(spacing: 0) {
-                    Palette.panelBackground
+                    // The notch itself. The card continues from it, so this space
+                    // stays empty and the same black fills both.
+                    Color.clear
                         .frame(width: notchSize.width, height: notchSize.height)
                     expanded
-                        .background(Palette.panelBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .stroke(Palette.separator, lineWidth: 0.5)
-                        )
                 }
+                .background(Palette.background)
+                .clipShape(notchExtension)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             } else {
-                symbolButton
+                notchButton
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
@@ -57,18 +55,26 @@ struct NotchView: View {
         .animation(state.settings.pauseAnimations ? nil : .easeOut(duration: 0.18), value: isExpanded)
     }
 
-    /// Sun or Moon symbol, alone, in the menu bar beside the notch.
-    private var symbolButton: some View {
+    /// The collapsed target: the notch itself, plus the Sun or Moon symbol in the
+    /// menu bar to its right. A click anywhere on it opens the card.
+    private var notchButton: some View {
         Button(action: onExpand) {
-            Image(systemName: symbolName)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(isSunlit ? Palette.amber : Palette.silver)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentShape(Rectangle())
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                Image(systemName: symbolName)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(isSunlit ? Palette.amber : Palette.silver)
+                    .frame(width: NotchController.symbolSize.width, height: notchSize.height)
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(accessibilityLabel))
         .accessibilityHint(Text(String(localized: "Click to expand", comment: "Accessibility hint")))
+    }
+
+    private var notchExtension: NotchExtensionShape {
+        NotchExtensionShape()
     }
 
     // MARK: - Floating pill, no notch
@@ -84,10 +90,6 @@ struct NotchView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Palette.panelBackground)
         .clipShape(RoundedRectangle(cornerRadius: isExpanded ? 20 : 19, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: isExpanded ? 20 : 19, style: .continuous)
-                .stroke(Palette.separator, lineWidth: 0.5)
-        )
         .animation(state.settings.pauseAnimations ? nil : .easeOut(duration: 0.18), value: isExpanded)
     }
 
@@ -107,12 +109,84 @@ struct NotchView: View {
     // MARK: - Expanded card
 
     private var expanded: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            sunSection
-            moonSection
+        Group {
+            if state.needsLocationConsent {
+                consentSection
+            } else if let error = state.errorMessage {
+                errorSection(error)
+            } else {
+                VStack(alignment: .leading, spacing: 18) {
+                    sunSection
+                    moonSection
+                }
+            }
         }
         .padding(18)
         .frame(width: NotchController.expandedSize.width, height: NotchController.expandedSize.height, alignment: .topLeading)
+    }
+
+    /// No location yet: the card asks for it, so the panel never sits on a
+    /// placeholder. macOS shows its prompt only after this click.
+    private var consentSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle(String(localized: "Location", comment: "Card title"))
+            Text("Soluna uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac.")
+                .font(.system(size: 12))
+                .foregroundStyle(Palette.primaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                pillButton(
+                    String(localized: "Use my location", comment: "Button"),
+                    isPrimary: true
+                ) {
+                    Task { await state.requestAutomaticLocation() }
+                }
+                pillButton(String(localized: "Choose a manual location", comment: "Button")) {
+                    state.showSettings()
+                }
+            }
+        }
+    }
+
+    /// A failed fix: the card says what failed and how to retry.
+    private func errorSection(_ message: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionTitle(String(localized: "Location", comment: "Card title"))
+            Text(message)
+                .font(.system(size: 12))
+                .foregroundStyle(Palette.primaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                pillButton(String(localized: "Try again", comment: "Button"), isPrimary: true) {
+                    Task { await state.refresh(allowPrompt: true) }
+                }
+                pillButton(String(localized: "Location settings", comment: "Button")) {
+                    state.showSettings()
+                }
+            }
+        }
+    }
+
+    /// A button drawn here, not by AppKit: the panel is not a key window, so
+    /// standard buttons render grey and hard to read.
+    private func pillButton(
+        _ title: String,
+        isPrimary: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 11, weight: isPrimary ? .semibold : .regular))
+                .foregroundStyle(isPrimary ? Color.black : Palette.primaryText)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(
+                    Capsule().fill(isPrimary ? Palette.amber : Palette.separator)
+                )
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
     }
 
     private var sunSection: some View {
@@ -234,11 +308,40 @@ struct NotchView: View {
 
     /// The reduced panel shows no text, so VoiceOver gets the state instead.
     private var accessibilityLabel: String {
+        if state.needsLocationConsent {
+            return String(localized: "No location yet", comment: "Compact state label")
+        }
         guard state.snapshot != nil else {
             return state.errorMessage == nil
                 ? String(localized: "Calculating…", comment: "Compact state label")
                 : String(localized: "Location unavailable", comment: "Compact state label")
         }
         return state.solarState.localizedName
+    }
+}
+
+/// Outline of the open panel. The card starts at the very top edge of the screen
+/// and is square there, so it reads as the notch and the menu bar growing
+/// downward. Only the bottom corners are rounded.
+struct NotchExtensionShape: Shape {
+    var bottomRadius: CGFloat = 20
+
+    func path(in rect: CGRect) -> Path {
+        let corner = max(0, min(bottomRadius, rect.width / 2, rect.height))
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - corner))
+        path.addQuadCurve(
+            to: CGPoint(x: rect.maxX - corner, y: rect.maxY),
+            control: CGPoint(x: rect.maxX, y: rect.maxY)
+        )
+        path.addLine(to: CGPoint(x: rect.minX + corner, y: rect.maxY))
+        path.addQuadCurve(
+            to: CGPoint(x: rect.minX, y: rect.maxY - corner),
+            control: CGPoint(x: rect.minX, y: rect.maxY)
+        )
+        path.closeSubpath()
+        return path
     }
 }
