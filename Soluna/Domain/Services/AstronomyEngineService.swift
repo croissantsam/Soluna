@@ -58,6 +58,39 @@ struct AstronomyEngineService: AstronomyCalculating {
         Self.makeTimeline(date: date, coordinate: coordinate, timeZone: timeZone)
     }
 
+    /// Sunset before `date` and the sunrise after it. Added here so the view never
+    /// does astronomy, and used for the night progress bar after dark.
+    func nightWindow(
+        for date: Date,
+        coordinate: GeoCoordinate,
+        timeZone: TimeZone
+    ) async throws -> DateInterval? {
+        let today = try Self.makeSolarDay(date: date, coordinate: coordinate, timeZone: timeZone)
+
+        var sunrise = today.sunrise.flatMap { $0 > date ? $0 : nil }
+        if sunrise == nil {
+            let tomorrow = try Self.makeSolarDay(
+                date: date.addingTimeInterval(Self.secondsPerDay),
+                coordinate: coordinate,
+                timeZone: timeZone
+            )
+            sunrise = tomorrow.sunrise
+        }
+
+        var sunset = today.sunset.flatMap { $0 < date ? $0 : nil }
+        if sunset == nil {
+            let yesterday = try Self.makeSolarDay(
+                date: date.addingTimeInterval(-Self.secondsPerDay),
+                coordinate: coordinate,
+                timeZone: timeZone
+            )
+            sunset = yesterday.sunset
+        }
+
+        guard let start = sunset, let end = sunrise, end > start else { return nil }
+        return DateInterval(start: start, end: end)
+    }
+
     // MARK: - Convenience for the UI
 
     /// Current state and altitude, cheap enough to run on every display tick.

@@ -8,9 +8,9 @@ import SwiftUI
 /// menu bar beside the notch. Hovering that symbol, or clicking it, expands the
 /// card; leaving it collapses the card.
 ///
-/// The expanded card is a summary, not the dashboard: the current solar phase
-/// with the time and the day's progress, then the Moon phase with the next full
-/// Moon. The full dashboard lives in its own window.
+/// The expanded card is a summary, not the dashboard: the current Sun phase with
+/// the time, sunrise and sunset, and the day's progress. The Moon and the full
+/// day timeline live in the dashboard window.
 ///
 /// On a display without a notch the panel is a small floating pill just below the
 /// menu bar, with the same symbol, and a click expands it.
@@ -115,14 +115,11 @@ struct NotchView: View {
             } else if let error = state.errorMessage {
                 errorSection(error)
             } else {
-                VStack(alignment: .leading, spacing: 18) {
-                    sunSection
-                    moonSection
-                }
+                sunSection
             }
         }
         .padding(18)
-        .frame(width: NotchController.expandedSize.width, height: NotchController.expandedSize.height, alignment: .topLeading)
+        .frame(width: NotchController.expandedSize.width, alignment: .topLeading)
     }
 
     /// No location yet: the card asks for it, so the panel never sits on a
@@ -215,43 +212,18 @@ struct NotchView: View {
                     .foregroundStyle(Palette.secondaryText)
                     .lineLimit(1)
 
-                progressBar(fraction: dayProgress(day))
+                progressBar(
+                    sample: DayProgress.sample(
+                        at: state.now,
+                        solarDay: day,
+                        night: state.snapshot?.night,
+                        isSunUp: isSunlit
+                    )
+                )
             } else {
                 Text(accessibilityLabel)
                     .font(.system(size: 13))
                     .foregroundStyle(Palette.secondaryText)
-            }
-        }
-    }
-
-    private var moonSection: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            sectionTitle(String(localized: "Moon", comment: "Lunar card title"))
-
-            if let lunar = state.snapshot?.lunar {
-                HStack(spacing: 9) {
-                    MoonDiscView(illumination: lunar.illuminationFraction, isWaxing: lunar.isWaxing, showsGlow: false)
-                        .frame(width: 22, height: 22)
-                    Text(lunar.phaseName.localizedName)
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(Palette.primaryText)
-                        .lineLimit(1)
-                    Spacer(minLength: 8)
-                    Text(DisplayFormat.percent(lunar.illuminationFraction))
-                        .font(.system(size: 17, weight: .semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.primaryText)
-                }
-                .accessibilityElement(children: .combine)
-
-                if let fullMoon = lunar.nextFullMoon {
-                    Text(
-                        "\(String(localized: "Next full moon", comment: "Lunar event")) · \(DisplayFormat.dayAndMonth(fullMoon, timeZone: timeZone))"
-                    )
-                    .font(.system(size: 12))
-                    .foregroundStyle(Palette.secondaryText)
-                    .lineLimit(1)
-                }
             }
         }
     }
@@ -273,26 +245,21 @@ struct NotchView: View {
         return "\(sunrise) · \(rise) · \(sunset) · \(set)"
     }
 
-    /// How much of the local day has passed, 0…1.
-    private func dayProgress(_ day: SolarDay) -> Double {
-        let length = day.dayEnd.timeIntervalSince(day.dayStart)
-        guard length > 0 else { return 0 }
-        return min(max(state.now.timeIntervalSince(day.dayStart) / length, 0), 1)
-    }
-
-    private func progressBar(fraction: Double) -> some View {
+    /// Amber through the day, silver through the night: the same bar, the same
+    /// meaning, whichever side of sunset the clock is on.
+    private func progressBar(sample: DayProgress.Sample) -> some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
                 Capsule().fill(Palette.separator)
                 Capsule()
-                    .fill(Palette.amber)
-                    .frame(width: max(2, proxy.size.width * fraction))
+                    .fill(sample.phase == .daylight ? Palette.amber : Palette.silver)
+                    .frame(width: max(2, proxy.size.width * sample.fraction))
             }
         }
         .frame(height: 4)
         .accessibilityElement()
         .accessibilityLabel(Text(String(localized: "Day progress", comment: "Progress bar label")))
-        .accessibilityValue(Text(DisplayFormat.percent(fraction)))
+        .accessibilityValue(Text(DisplayFormat.percent(sample.fraction)))
     }
 
     // MARK: - Shared

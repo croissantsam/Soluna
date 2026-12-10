@@ -64,8 +64,9 @@ Moon symbol beside it), or clicking there, expands the card; moving the pointer
 away collapses it. The open card starts at the top edge of the screen and is
 pure black, so it reads as the notch growing downward. On a display without a
 notch, a click on the pill expands it. The card is a summary: the solar phase,
-the time, sunrise and sunset with the day's progress, then the Moon phase, its
-illumination and the next full Moon. The dashboard window and Settings open from
+the time, sunrise and sunset, and the progress of the day (amber) or of the
+night (silver). The Moon and the day timeline live in the dashboard window, which
+opens from
 the menu-bar menu.
 
 Menu-bar menu: Show Soluna, Location mode, Pause animations, Settings, Quit.

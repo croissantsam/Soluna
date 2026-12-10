@@ -16,9 +16,12 @@ concurrency:
 jobs:
   release:
     name: Build and publish
-    # macOS 26 image: Xcode 26 by default, Apple Silicon. The app needs the
-    # macOS 26 SDK (SwiftUI launch behaviour) and targets macOS 15 or later.
-    runs-on: macos-26
+    # macOS 15 image: Xcode 16, Apple Silicon, and much shorter queues than the
+    # macOS 26 image, which often failed to hand over a runner at all. The app
+    # targets macOS 15 and uses no API newer than that SDK. Either image builds
+    # it; this one actually runs.
+    runs-on: macos-15
+    timeout-minutes: 60
     env:
       SIGNING_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}

@@ -6,7 +6,12 @@ import SwiftUI
 @MainActor
 final class NotchController {
     static let compactSize = CGSize(width: 56, height: 38)
-    static let expandedSize = CGSize(width: 400, height: 200)
+    /// Content height of the open card: the Sun line, sunrise and sunset, and the
+    /// progress bar.
+    static let expandedSize = CGSize(width: 400, height: 122)
+    /// Content height of the short card that asks for a location. It is measured
+    /// from its own text and buttons, so the open card has no empty space below.
+    static let locationCardHeight: CGFloat = 132
     /// Width of the Sun or Moon symbol shown beside the notch when collapsed.
     static let symbolSize = CGSize(width: 30, height: 0)
     /// Space between the notch and that symbol.
@@ -112,9 +117,12 @@ final class NotchController {
                 height: notch.height
             )
         }
+        let contentHeight = state.needsLocationConsent
+            ? Self.locationCardHeight
+            : Self.expandedSize.height
         return CGSize(
             width: max(Self.expandedSize.width, notch.width),
-            height: notch.height + Self.expandedSize.height
+            height: notch.height + contentHeight
         )
     }
 

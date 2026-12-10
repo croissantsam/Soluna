@@ -144,6 +144,7 @@ final class AppState {
             let solar = try await engine.solarDay(for: date, coordinate: resolved.coordinate, timeZone: timeZone)
             let lunar = try await engine.lunarSnapshot(for: date, coordinate: resolved.coordinate, timeZone: timeZone)
             let timeline = try await engine.dayTimeline(forDayOf: date, coordinate: resolved.coordinate, timeZone: timeZone)
+            let night = try await engine.nightWindow(for: date, coordinate: resolved.coordinate, timeZone: timeZone)
 
             let snapshot = AstronomySnapshot(
                 coordinate: resolved.coordinate,
@@ -152,7 +153,8 @@ final class AppState {
                 generatedAt: date,
                 solarDay: solar,
                 lunar: lunar,
-                timeline: timeline
+                timeline: timeline,
+                night: night
             )
             self.snapshot = snapshot
             now = date

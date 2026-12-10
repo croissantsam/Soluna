@@ -260,4 +260,108 @@ final class AstronomyTests: XCTestCase {
         XCTAssertTrue(lunar.isBelowHorizonAllDay)
     }
 
+    // MARK: - Day progress
+
+    func testDaylightProgressRunsFromSunriseToSunset() async throws {
+        let dayDate = self.date(2024, 12, 21, zone: parisZone)
+        let day = try await engine.solarDay(for: dayDate, coordinate: paris, timeZone: parisZone)
+        let sunrise = try XCTUnwrap(day.sunrise)
+        let sunset = try XCTUnwrap(day.sunset)
+        let night = try await engine.nightWindow(for: dayDate, coordinate: paris, timeZone: parisZone)
+
+        let start = DayProgress.sample(at: sunrise, solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(start.fraction, 0, accuracy: 0.001)
+        XCTAssertEqual(start.phase, .daylight)
+
+        let middle = sunrise.addingTimeInterval(sunset.timeIntervalSince(sunrise) / 2)
+        let halfway = DayProgress.sample(at: middle, solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(halfway.fraction, 0.5, accuracy: 0.001)
+        XCTAssertEqual(halfway.phase, .daylight)
+
+        let end = DayProgress.sample(at: sunset, solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(end.fraction, 1, accuracy: 0.001)
+
+        // It grows with time, so the bar cannot stand still.
+        let early = DayProgress.sample(at: sunrise.addingTimeInterval(3600), solarDay: day, night: night, isSunUp: true).fraction
+        let late = DayProgress.sample(at: sunrise.addingTimeInterval(7200), solarDay: day, night: night, isSunUp: true).fraction
+        XCTAssertGreaterThan(late, early)
+    }
+
+    func testNightProgressRunsFromSunsetToTheNextSunrise() async throws {
+        let dayDate = self.date(2024, 12, 21, zone: parisZone)
+        let day = try await engine.solarDay(for: dayDate, coordinate: paris, timeZone: parisZone)
+        let sunset = try XCTUnwrap(day.sunset)
+        let afterSunset = sunset.addingTimeInterval(3600)
+        let window = try await engine.nightWindow(for: afterSunset, coordinate: paris, timeZone: parisZone)
+        let night = try XCTUnwrap(window)
+
+        XCTAssertEqual(night.start.timeIntervalSince(sunset), 0, accuracy: 1)
+        XCTAssertGreaterThan(night.end, night.start)
+
+        // One minute after sunset the night has just begun.
+        let start = DayProgress.sample(at: night.start.addingTimeInterval(60), solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(start.phase, .night)
+        XCTAssertLessThan(start.fraction, 0.01)
+
+        let middle = night.start.addingTimeInterval(night.duration / 2)
+        let halfway = DayProgress.sample(at: middle, solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(halfway.phase, .night)
+        XCTAssertEqual(halfway.fraction, 0.5, accuracy: 0.001)
+
+        let end = DayProgress.sample(at: night.end, solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(end.fraction, 1, accuracy: 0.001)
+    }
+
+    func testNightBeforeDawnCountsFromTheSunsetOfTheDayBefore() async throws {
+        let dayDate = self.date(2024, 12, 21, 2, 0, zone: parisZone)
+        let day = try await engine.solarDay(for: dayDate, coordinate: paris, timeZone: parisZone)
+        let sunrise = try XCTUnwrap(day.sunrise)
+        let window = try await engine.nightWindow(for: dayDate, coordinate: paris, timeZone: parisZone)
+        let night = try XCTUnwrap(window)
+
+        XCTAssertEqual(night.end.timeIntervalSince(sunrise), 0, accuracy: 1)
+        XCTAssertLessThan(night.start, dayDate)
+
+        let sample = DayProgress.sample(at: dayDate, solarDay: day, night: night, isSunUp: true)
+        XCTAssertEqual(sample.phase, .night)
+        XCTAssertGreaterThan(sample.fraction, 0)
+        XCTAssertLessThan(sample.fraction, 1)
+    }
+
+    func testDayProgressFallsBackToTheLocalDayWhenTheSunStaysUp() async throws {
+        let dayDate = self.date(2024, 6, 21, zone: tromsoZone)
+        let day = try await engine.solarDay(for: dayDate, coordinate: tromso, timeZone: tromsoZone)
+        XCTAssertNil(day.sunrise)
+        let polarNight = try await engine.nightWindow(for: dayDate, coordinate: tromso, timeZone: tromsoZone)
+        XCTAssertNil(polarNight)
+
+        let morning = DayProgress.sample(
+            at: day.dayStart.addingTimeInterval(6 * 3600),
+            solarDay: day,
+            night: nil,
+            isSunUp: true
+        )
+        XCTAssertEqual(morning.fraction, 0.25, accuracy: 0.01)
+        XCTAssertEqual(morning.phase, .daylight)
+
+        let noon = DayProgress.sample(at: day.dayStart.addingTimeInterval(12 * 3600), solarDay: day, night: nil, isSunUp: true)
+        XCTAssertEqual(noon.fraction, 0.5, accuracy: 0.01)
+    }
+
+    func testFallbackBarTurnsToTheNightColourWhenTheSunIsDown() async throws {
+        // Same local-day fallback, but the Sun is below the horizon: the bar must
+        // not stay amber.
+        let dayDate = self.date(2024, 6, 21, zone: tromsoZone)
+        let day = try await engine.solarDay(for: dayDate, coordinate: tromso, timeZone: tromsoZone)
+
+        let sample = DayProgress.sample(
+            at: day.dayStart.addingTimeInterval(3 * 3600),
+            solarDay: day,
+            night: nil,
+            isSunUp: false
+        )
+        XCTAssertEqual(sample.phase, .night)
+        XCTAssertEqual(sample.fraction, 0.125, accuracy: 0.01)
+    }
+
 }
