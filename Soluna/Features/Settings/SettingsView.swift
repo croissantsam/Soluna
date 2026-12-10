@@ -24,6 +24,29 @@ struct GeneralSettingsView: View {
 
         Form {
             Section {
+                Picker(
+                    String(localized: "Language", comment: "Settings label"),
+                    selection: Binding(
+                        get: { settings.language },
+                        set: { state.changeLanguage(to: $0) }
+                    )
+                ) {
+                    Text(String(localized: "System", comment: "Language option that follows the Mac"))
+                        .tag(AppLanguage.system)
+                    ForEach(AppLanguage.allCases.filter { $0 != .system }) { language in
+                        Text(language.nativeName ?? language.rawValue).tag(language)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                Text("Soluna restarts to apply the language.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } header: {
+                Text(String(localized: "Language", comment: "Settings section"))
+            }
+
+            Section {
                 Toggle(
                     String(localized: "Start Soluna at login", comment: "Settings toggle"),
                     isOn: Binding(
@@ -86,6 +109,26 @@ struct GeneralSettingsView: View {
         }
         .formStyle(.grouped)
         .padding()
+        // The app quits only when the new copy starts. If it does not, the user
+        // keeps this window and can try again or open the app by hand.
+        .alert(
+            String(localized: "Soluna could not restart", comment: "Language restart alert title"),
+            isPresented: Binding(
+                get: { state.languageRestartFailed },
+                set: { presented in
+                    if !presented { state.dismissLanguageRestartFailure() }
+                }
+            )
+        ) {
+            Button(String(localized: "Restart now", comment: "Language restart alert button")) {
+                state.retryLanguageRestart()
+            }
+            Button(String(localized: "OK", comment: "Alert button")) {
+                state.dismissLanguageRestartFailure()
+            }
+        } message: {
+            Text("Quit Soluna, then open it again to use the new language.")
+        }
         // macOS can change the login item while the app is open, so read the
         // status again each time this tab appears.
         .onAppear { state.loginItem.refresh() }

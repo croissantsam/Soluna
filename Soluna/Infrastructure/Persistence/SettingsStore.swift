@@ -16,6 +16,7 @@ final class SettingsStore {
         static let notificationsEnabled = "soluna.notificationsEnabled"
         static let pauseAnimations = "soluna.pauseAnimations"
         static let showNotchPanel = "soluna.showNotchPanel"
+        static let language = "soluna.language"
     }
 
     private let defaults: UserDefaults
@@ -54,6 +55,11 @@ final class SettingsStore {
         didSet { defaults.set(showNotchPanel, forKey: Key.showNotchPanel) }
     }
 
+    /// Interface language. `system` follows the Mac.
+    var language: AppLanguage {
+        didSet { defaults.set(language.rawValue, forKey: Key.language) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         let storedMode = defaults.string(forKey: Key.locationMode).flatMap(LocationMode.init(rawValue:))
@@ -65,6 +71,8 @@ final class SettingsStore {
         self.notificationsEnabled = defaults.bool(forKey: Key.notificationsEnabled)
         self.pauseAnimations = defaults.bool(forKey: Key.pauseAnimations)
         self.showNotchPanel = defaults.object(forKey: Key.showNotchPanel) as? Bool ?? true
+        self.language = defaults.string(forKey: Key.language)
+            .flatMap(AppLanguage.init(rawValue:)) ?? .system
     }
 
     /// `nil` when the manual coordinate is not usable, so callers never compute

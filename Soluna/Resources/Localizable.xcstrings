@@ -9,10 +9,22 @@
             "value": "%@ illuminated"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ iluminada"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ éclairée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 輝面"
           }
         }
       }
@@ -25,10 +37,22 @@
             "value": "%@, %@ illuminated"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ iluminada"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %@ éclairée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@、%@ 輝面"
           }
         }
       }
@@ -41,10 +65,22 @@
             "value": "A little universe in your notch."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pequeño universo en tu notch."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Un petit univers dans votre encoche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノッチの中の小さな宇宙。"
           }
         }
       }
@@ -57,10 +93,22 @@
             "value": "About"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "À propos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリについて"
           }
         }
       }
@@ -73,10 +121,22 @@
             "value": "Allowed"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitida"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Autorisée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可済み"
           }
         }
       }
@@ -89,10 +149,22 @@
             "value": "Astronomical twilight"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crepúsculo astronómico"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Crépuscule astronomique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天文薄明"
           }
         }
       }
@@ -105,10 +177,22 @@
             "value": "Automatic"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Automatique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動"
           }
         }
       }
@@ -121,10 +205,22 @@
             "value": "Automatic location"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación automática"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Position automatique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置は自動"
           }
         }
       }
@@ -137,10 +233,22 @@
             "value": "Below horizon all day"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajo el horizonte todo el día"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sous l'horizon toute la journée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一日中地平線の下"
           }
         }
       }
@@ -153,10 +261,22 @@
             "value": "Blue hour"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora azul"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Heure bleue"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブルーアワー"
           }
         }
       }
@@ -169,10 +289,22 @@
             "value": "Blue hour (evening)"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora azul (vespertina)"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Heure bleue (soir)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブルーアワー（夕方）"
           }
         }
       }
@@ -185,10 +317,22 @@
             "value": "Calculating"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Calcul"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算中"
           }
         }
       }
@@ -201,10 +345,22 @@
             "value": "Calculating…"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando…"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Calcul…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算中…"
           }
         }
       }
@@ -217,10 +373,22 @@
             "value": "Choose a manual location"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una ubicación manual"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Choisir un lieu manuel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動の場所を選ぶ"
           }
         }
       }
@@ -233,10 +401,22 @@
             "value": "Civil twilight"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crepúsculo civil"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Crépuscule civil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "市民薄明"
           }
         }
       }
@@ -249,10 +429,22 @@
             "value": "Click to expand"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic para ampliar"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Cliquez pour agrandir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリックして展開"
           }
         }
       }
@@ -265,10 +457,22 @@
             "value": "Collapse"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraer"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Réduire"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "折りたたむ"
           }
         }
       }
@@ -281,10 +485,22 @@
             "value": "Current location"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación actual"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Position actuelle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在地"
           }
         }
       }
@@ -297,554 +513,22 @@
             "value": "Current phase: %@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fase actual: %@"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Phase actuelle : %@"
           }
-        }
-      }
-    },
-    "Daylight": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daylight"
-          }
         },
-        "fr": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jour"
-          }
-        }
-      }
-    },
-    "Denied": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denied"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refusée"
-          }
-        }
-      }
-    },
-    "Enter a latitude and longitude, then choose Use this location.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter a latitude and longitude, then choose Use this location."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saisissez une latitude et une longitude, puis choisissez Utiliser ce lieu."
-          }
-        }
-      }
-    },
-    "First quarter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First quarter"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premier quartier"
-          }
-        }
-      }
-    },
-    "Full Moon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full Moon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pleine Lune"
-          }
-        }
-      }
-    },
-    "Full Moon tonight": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full Moon tonight"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pleine Lune cette nuit"
-          }
-        }
-      }
-    },
-    "General": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "General"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Général"
-          }
-        }
-      }
-    },
-    "Getting your location took too long. Try again, or choose a manual location.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting your location took too long. Try again, or choose a manual location."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'obtention de votre position a pris trop de temps. Réessayez ou choisissez un lieu manuel."
-          }
-        }
-      }
-    },
-    "Golden hour": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Golden hour"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heure dorée"
-          }
-        }
-      }
-    },
-    "Golden hour (evening)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Golden hour (evening)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heure dorée (soir)"
-          }
-        }
-      }
-    },
-    "Golden hour starts soon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Golden hour starts soon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'heure dorée commence bientôt"
-          }
-        }
-      }
-    },
-    "Label (optional)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Label (optional)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nom (facultatif)"
-          }
-        }
-      }
-    },
-    "Last quarter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last quarter"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernier quartier"
-          }
-        }
-      }
-    },
-    "Latitude": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Latitude"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Latitude"
-          }
-        }
-      }
-    },
-    "Latitude must be between −90 and 90 and longitude between −180 and 180.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Latitude must be between −90 and 90 and longitude between −180 and 180."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La latitude doit être comprise entre −90 et 90, la longitude entre −180 et 180."
-          }
-        }
-      }
-    },
-    "Location": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lieu"
-          }
-        }
-      }
-    },
-    "Location access is off. Turn it on in Settings, or choose a manual location.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location access is off. Turn it on in Settings, or choose a manual location."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'accès à la position est désactivé. Activez-le dans Réglages, ou choisissez un lieu manuel."
-          }
-        }
-      }
-    },
-    "Location is restricted on this Mac. Choose a manual location instead.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location is restricted on this Mac. Choose a manual location instead."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La localisation est restreinte sur ce Mac. Choisissez plutôt un lieu manuel."
-          }
-        }
-      }
-    },
-    "Location mode": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location mode"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mode de localisation"
-          }
-        }
-      }
-    },
-    "Location settings": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location settings"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réglages du lieu"
-          }
-        }
-      }
-    },
-    "Location unavailable": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location unavailable"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lieu indisponible"
-          }
-        }
-      }
-    },
-    "Longitude": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Longitude"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Longitude"
-          }
-        }
-      }
-    },
-    "Manual": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manual"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manuel"
-          }
-        }
-      }
-    },
-    "Manual location": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manual location"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lieu manuel"
-          }
-        }
-      }
-    },
-    "Moon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lune"
-          }
-        }
-      }
-    },
-    "Moon does not rise today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon does not rise today"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Lune ne se lève pas aujourd'hui"
-          }
-        }
-      }
-    },
-    "Moon does not set today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon does not set today"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Lune ne se couche pas aujourd'hui"
-          }
-        }
-      }
-    },
-    "Moon stays below the horizon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon stays below the horizon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Lune reste sous l'horizon"
-          }
-        }
-      }
-    },
-    "Moonrise": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moonrise"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lever de la Lune"
-          }
-        }
-      }
-    },
-    "Moonset": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moonset"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coucher de la Lune"
-          }
-        }
-      }
-    },
-    "Nautical twilight": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nautical twilight"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crépuscule nautique"
-          }
-        }
-      }
-    },
-    "New Moon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New Moon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouvelle Lune"
-          }
-        }
-      }
-    },
-    "Night": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Night"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuit"
-          }
-        }
-      }
-    },
-    "No geocoding is used: enter coordinates yourself. Times are shown in your Mac's time zone.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No geocoding is used: enter coordinates yourself. Times are shown in your Mac's time zone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun géocodage n'est utilisé : saisissez les coordonnées vous-même. Les heures sont affichées dans le fuseau horaire de votre Mac."
+            "value": "現在の状態：%@"
           }
         }
       }
@@ -857,10 +541,946 @@
             "value": "Day progress"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progreso del día"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Progression du jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一日の進み具合"
+          }
+        }
+      }
+    },
+    "Daylight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daylight"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz de día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日中"
+          }
+        }
+      }
+    },
+    "Denied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denied"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denegada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refusée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒否"
+          }
+        }
+      }
+    },
+    "Enter a latitude and longitude, then choose Use this location.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a latitude and longitude, then choose Use this location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una latitud y una longitud, luego elige Usar esta ubicación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une latitude et une longitude, puis choisissez Utiliser ce lieu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "緯度と経度を入力し、「この場所を使う」を選んでください。"
+          }
+        }
+      }
+    },
+    "First quarter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First quarter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuarto creciente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premier quartier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上弦"
+          }
+        }
+      }
+    },
+    "Full Moon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Moon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna llena"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pleine Lune"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "満月"
+          }
+        }
+      }
+    },
+    "Full Moon tonight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Moon tonight"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna llena esta noche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pleine Lune cette nuit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今夜は満月"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一般"
+          }
+        }
+      }
+    },
+    "Getting your location took too long. Try again, or choose a manual location.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting your location took too long. Try again, or choose a manual location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtener tu ubicación tardó demasiado. Inténtalo de nuevo o elige una ubicación manual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'obtention de votre position a pris trop de temps. Réessayez ou choisissez un lieu manuel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報の取得に時間がかかりすぎました。もう一度試すか、手動の場所を選んでください。"
+          }
+        }
+      }
+    },
+    "Golden hour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden hour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora dorada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure dorée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴールデンアワー"
+          }
+        }
+      }
+    },
+    "Golden hour (evening)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden hour (evening)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora dorada (vespertina)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure dorée (soir)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴールデンアワー（夕方）"
+          }
+        }
+      }
+    },
+    "Golden hour starts soon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden hour starts soon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La hora dorada empieza pronto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'heure dorée commence bientôt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まもなくゴールデンアワー"
+          }
+        }
+      }
+    },
+    "Label (optional)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label (optional)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiqueta (opcional)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom (facultatif)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前（任意）"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語"
+          }
+        }
+      }
+    },
+    "Last quarter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last quarter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuarto menguante"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier quartier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下弦"
+          }
+        }
+      }
+    },
+    "Latitude": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "緯度"
+          }
+        }
+      }
+    },
+    "Latitude must be between −90 and 90 and longitude between −180 and 180.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude must be between −90 and 90 and longitude between −180 and 180."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La latitud debe estar entre −90 y 90 y la longitud entre −180 y 180."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La latitude doit être comprise entre −90 et 90, la longitude entre −180 et 180."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "緯度は −90 から 90、経度は −180 から 180 の範囲で入力してください。"
+          }
+        }
+      }
+    },
+    "Location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所"
+          }
+        }
+      }
+    },
+    "Location access is off. Turn it on in Settings, or choose a manual location.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location access is off. Turn it on in Settings, or choose a manual location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso a la ubicación está desactivado. Actívalo en Ajustes o elige una ubicación manual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'accès à la position est désactivé. Activez-le dans Réglages, ou choisissez un lieu manuel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報へのアクセスがオフです。設定でオンにするか、手動の場所を選んでください。"
+          }
+        }
+      }
+    },
+    "Location is restricted on this Mac. Choose a manual location instead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location is restricted on this Mac. Choose a manual location instead."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ubicación está restringida en este Mac. Elige una ubicación manual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La localisation est restreinte sur ce Mac. Choisissez plutôt un lieu manuel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このMacでは位置情報が制限されています。代わりに手動の場所を選んでください。"
+          }
+        }
+      }
+    },
+    "Location mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de ubicación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode de localisation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報モード"
+          }
+        }
+      }
+    },
+    "Location settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location settings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de ubicación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages du lieu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報設定"
+          }
+        }
+      }
+    },
+    "Location unavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location unavailable"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieu indisponible"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報を利用できません"
+          }
+        }
+      }
+    },
+    "Longitude": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "経度"
+          }
+        }
+      }
+    },
+    "Manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動"
+          }
+        }
+      }
+    },
+    "Manual location": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual location"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación manual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieu manuel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動の場所"
+          }
+        }
+      }
+    },
+    "Moon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lune"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月"
+          }
+        }
+      }
+    },
+    "Moon does not rise today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moon does not rise today"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Luna no sale hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Lune ne se lève pas aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は月が昇りません"
+          }
+        }
+      }
+    },
+    "Moon does not set today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moon does not set today"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Luna no se pone hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Lune ne se couche pas aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は月が沈みません"
+          }
+        }
+      }
+    },
+    "Moon stays below the horizon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moon stays below the horizon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Luna permanece bajo el horizonte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Lune reste sous l'horizon"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月は地平線の下にあります"
+          }
+        }
+      }
+    },
+    "Moonrise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moonrise"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida de la Luna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lever de la Lune"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月の出"
+          }
+        }
+      }
+    },
+    "Moonset": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moonset"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puesta de la Luna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coucher de la Lune"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月の入り"
+          }
+        }
+      }
+    },
+    "Nautical twilight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nautical twilight"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crepúsculo náutico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crépuscule nautique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "航海薄明"
+          }
+        }
+      }
+    },
+    "New Moon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Moon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna nueva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle Lune"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新月"
           }
         }
       }
@@ -873,10 +1493,78 @@
             "value": "Next full moon"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima luna llena"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Prochaine pleine lune"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次の満月"
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜"
+          }
+        }
+      }
+    },
+    "No geocoding is used: enter coordinates yourself. Times are shown in your Mac's time zone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No geocoding is used: enter coordinates yourself. Times are shown in your Mac's time zone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se usa geocodificación: introduce las coordenadas tú mismo. Las horas se muestran en la zona horaria de tu Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun géocodage n'est utilisé : saisissez les coordonnées vous-même. Les heures sont affichées dans le fuseau horaire de votre Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジオコーディングは使いません。座標はご自身で入力してください。時刻はMacのタイムゾーンで表示されます。"
           }
         }
       }
@@ -889,10 +1577,22 @@
             "value": "No location yet"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay ubicación"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore de lieu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所がまだありません"
           }
         }
       }
@@ -905,10 +1605,22 @@
             "value": "No sunrise today"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy no sale el Sol"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pas de lever du Soleil aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は日の出がありません"
           }
         }
       }
@@ -921,10 +1633,22 @@
             "value": "No sunset today"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy no se pone el Sol"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pas de coucher du Soleil aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は日の入りがありません"
           }
         }
       }
@@ -937,10 +1661,22 @@
             "value": "Not available"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Non disponible"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用できません"
           }
         }
       }
@@ -953,10 +1689,22 @@
             "value": "Not requested yet"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no solicitada"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore demandée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未リクエスト"
           }
         }
       }
@@ -969,10 +1717,22 @@
             "value": "Notifications"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificaciones"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Notifications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
           }
         }
       }
@@ -985,10 +1745,22 @@
             "value": "Notifications are off by default. Permission is requested only when you switch this on."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están desactivadas por defecto. El permiso solo se pide al activar esta opción."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les notifications sont désactivées par défaut. L'autorisation n'est demandée que lorsque vous activez cette option."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知は初期状態でオフです。許可はこの項目をオンにしたときだけ求めます。"
           }
         }
       }
@@ -1001,10 +1773,22 @@
             "value": "Notifications are optional and off by default."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones son opcionales y están desactivadas por defecto."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les notifications sont facultatives et désactivées par défaut."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知は任意で、初期状態ではオフです。"
           }
         }
       }
@@ -1017,10 +1801,50 @@
             "value": "Notify me about sunrise, sunset and golden hour"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisarme de la salida y puesta del Sol y de la hora dorada"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "M'avertir du lever, du coucher et de l'heure dorée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日の出・日の入り・ゴールデンアワーを通知する"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
@@ -1033,10 +1857,22 @@
             "value": "Open Location settings…"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes de ubicación…"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir les réglages de localisation…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報設定を開く…"
           }
         }
       }
@@ -1049,10 +1885,22 @@
             "value": "Panel"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Panneau"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パネル"
           }
         }
       }
@@ -1065,10 +1913,22 @@
             "value": "Pause animations"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar animaciones"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Suspendre les animations"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アニメーションを停止"
           }
         }
       }
@@ -1081,10 +1941,22 @@
             "value": "Permission"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permiso"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Autorisation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可"
           }
         }
       }
@@ -1097,10 +1969,78 @@
             "value": "Quit Soluna"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir de Soluna"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Quitter Soluna"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaを終了"
+          }
+        }
+      }
+    },
+    "Quit Soluna, then open it again to use the new language.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit Soluna, then open it again to use the new language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sal de Soluna y vuelve a abrirla para usar el idioma nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quittez Soluna, puis ouvrez-la à nouveau pour utiliser la nouvelle langue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaを終了して開き直すと、新しい言語が使えます。"
+          }
+        }
+      }
+    },
+    "Restart now": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciar ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer maintenant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今すぐ再起動"
           }
         }
       }
@@ -1113,10 +2053,22 @@
             "value": "Restricted"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restringida"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Restreinte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制限あり"
           }
         }
       }
@@ -1129,10 +2081,22 @@
             "value": "Settings…"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes…"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Réglages…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定…"
           }
         }
       }
@@ -1145,10 +2109,22 @@
             "value": "Show Soluna"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Soluna"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Afficher Soluna"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaを表示"
           }
         }
       }
@@ -1161,10 +2137,22 @@
             "value": "Show Soluna in the notch"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Soluna en el notch"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Afficher Soluna dans l'encoche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノッチにSolunaを表示"
           }
         }
       }
@@ -1177,10 +2165,50 @@
             "value": "Solar noon"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediodía solar"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Midi solaire"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "南中時刻"
+          }
+        }
+      }
+    },
+    "Soluna restarts to apply the language.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna restarts to apply the language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna se reinicia para aplicar el idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna redémarre pour appliquer la langue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語を適用するためSolunaを再起動します。"
           }
         }
       }
@@ -1193,10 +2221,22 @@
             "value": "Soluna Settings"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de Soluna"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Réglages de Soluna"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaの設定"
           }
         }
       }
@@ -1209,10 +2249,50 @@
             "value": "Soluna asks for location only when you choose Automatic. Coordinates never leave this Mac, and astronomy works offline afterwards."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna pide la ubicación solo cuando eliges Automático. Las coordenadas nunca salen de este Mac y la astronomía funciona sin conexión después."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Soluna demande la position uniquement si vous choisissez Automatique. Les coordonnées ne quittent jamais ce Mac et l'astronomie fonctionne ensuite hors ligne."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaが位置情報を求めるのは「自動」を選んだときだけです。座標がこのMacの外に出ることはなく、その後はオフラインでも計算できます。"
+          }
+        }
+      }
+    },
+    "Soluna could not restart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna could not restart"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna no pudo reiniciarse"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna n'a pas pu redémarrer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaを再起動できませんでした"
           }
         }
       }
@@ -1225,10 +2305,22 @@
             "value": "Soluna places its panel just below the menu bar, centred on the display. It never covers the camera and stays out of full-screen apps."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna coloca su panel justo debajo de la barra de menús, centrado en la pantalla. Nunca cubre la cámara y no aparece en apps a pantalla completa."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Soluna place son panneau juste sous la barre des menus, au centre de l'écran. Il ne couvre jamais la caméra et reste hors des apps en plein écran."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaはパネルをメニューバーのすぐ下、画面の中央に置きます。カメラを覆うことはなく、フルスクリーンのアプリには表示されません。"
           }
         }
       }
@@ -1241,10 +2333,22 @@
             "value": "Soluna uses your location to calculate local Sun and Moon times. Your coordinates stay on this Mac."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluna usa tu ubicación para calcular las horas del Sol y la Luna. Tus coordenadas permanecen en este Mac."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Soluna utilise votre position pour calculer les heures du Soleil et de la Lune. Vos coordonnées restent sur ce Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solunaは太陽と月の時刻を計算するために位置情報を使います。座標はこのMac内に留まります。"
           }
         }
       }
@@ -1257,10 +2361,22 @@
             "value": "Start Soluna at login"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Soluna al iniciar sesión"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lancer Soluna à l'ouverture de session"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログイン時にSolunaを開く"
           }
         }
       }
@@ -1273,10 +2389,22 @@
             "value": "Startup"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Démarrage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起動"
           }
         }
       }
@@ -1289,10 +2417,22 @@
             "value": "Sun"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Soleil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太陽"
           }
         }
       }
@@ -1305,10 +2445,22 @@
             "value": "Sun and Moon positions are calculated on this Mac with published formulae. Soluna needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las posiciones del Sol y la Luna se calculan en este Mac con fórmulas publicadas. Soluna no necesita cuenta ni conexión. Las horas de salida y puesta son estimaciones para un horizonte estándar; no se modelan el terreno ni la altitud reales."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les positions du Soleil et de la Lune sont calculées sur ce Mac avec des formules publiées. Soluna ne demande ni compte ni connexion. Les heures de lever et de coucher sont des estimations pour un horizon standard ; le relief et l'altitude réels ne sont pas pris en compte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太陽と月の位置は、公開された計算式でこのMac上で計算します。Solunaにアカウントもネットワーク接続も不要です。出没時刻は標準的な地平線での推定値で、実際の地形や標高は考慮しません。"
           }
         }
       }
@@ -1321,10 +2473,22 @@
             "value": "Sun and twilight"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol y crepúsculo"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Soleil et crépuscule"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太陽と薄明"
           }
         }
       }
@@ -1337,10 +2501,22 @@
             "value": "Sun does not set today"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Sol no se pone hoy"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Le Soleil ne se couche pas aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日は日が沈みません"
           }
         }
       }
@@ -1353,10 +2529,22 @@
             "value": "Sunrise"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida del Sol"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lever du soleil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日の出"
           }
         }
       }
@@ -1369,10 +2557,22 @@
             "value": "Sunrise in 10 minutes"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Sol sale en 10 minutos"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lever du Soleil dans 10 minutes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10分後に日の出"
           }
         }
       }
@@ -1385,10 +2585,22 @@
             "value": "Sunset"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puesta del Sol"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Coucher du soleil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日の入り"
           }
         }
       }
@@ -1401,10 +2613,50 @@
             "value": "Sunset in 10 minutes"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Sol se pone en 10 minutos"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Coucher du Soleil dans 10 minutes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10分後に日の入り"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム"
           }
         }
       }
@@ -1417,10 +2669,22 @@
             "value": "The Moon is full at %@."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Luna está llena el %@."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "La Lune est pleine le %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ に満月になります。"
           }
         }
       }
@@ -1433,10 +2697,22 @@
             "value": "The Sun rises at %@."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Sol sale a las %@."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Le Soleil se lève à %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ に日の出です。"
           }
         }
       }
@@ -1449,10 +2725,22 @@
             "value": "The Sun sets at %@."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Sol se pone a las %@."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Le Soleil se couche à %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ に日の入りです。"
           }
         }
       }
@@ -1465,10 +2753,22 @@
             "value": "The location is not valid. Check the latitude and longitude."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ubicación no es válida. Comprueba la latitud y la longitud."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Le lieu n'est pas valide. Vérifiez la latitude et la longitude."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所が正しくありません。緯度と経度を確認してください。"
           }
         }
       }
@@ -1481,10 +2781,22 @@
             "value": "Today"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日"
           }
         }
       }
@@ -1497,10 +2809,22 @@
             "value": "Try again"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Réessayer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
           }
         }
       }
@@ -1513,10 +2837,22 @@
             "value": "Unknown"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Inconnue"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
           }
         }
       }
@@ -1529,10 +2865,22 @@
             "value": "Updated %@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizado %@"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Mis à jour à %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新：%@"
           }
         }
       }
@@ -1545,10 +2893,22 @@
             "value": "Use my location"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar mi ubicación"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser ma position"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在地を使う"
           }
         }
       }
@@ -1561,10 +2921,22 @@
             "value": "Use this location"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar esta ubicación"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser ce lieu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この場所を使う"
           }
         }
       }
@@ -1577,10 +2949,22 @@
             "value": "Version %@"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@"
           }
         }
       }
@@ -1593,10 +2977,22 @@
             "value": "Waning crescent"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menguante"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dernier croissant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有明月"
           }
         }
       }
@@ -1609,10 +3005,22 @@
             "value": "Waning gibbous"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibosa menguante"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lune gibbeuse décroissante"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十六夜"
           }
         }
       }
@@ -1625,10 +3033,22 @@
             "value": "Warm light from %@ to %@."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz cálida de %@ a %@."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lumière chaude de %@ à %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ から %@ まで暖かい光。"
           }
         }
       }
@@ -1641,10 +3061,22 @@
             "value": "Waxing crescent"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna creciente"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Premier croissant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三日月"
           }
         }
       }
@@ -1657,10 +3089,22 @@
             "value": "Waxing gibbous"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibosa creciente"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lune gibbeuse croissante"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十日夜"
           }
         }
       }
@@ -1673,10 +3117,22 @@
             "value": "Working out the Sun and Moon for your location…"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando el Sol y la Luna para tu ubicación…"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Calcul du Soleil et de la Lune pour votre lieu…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この場所の太陽と月を計算しています…"
           }
         }
       }
@@ -1689,10 +3145,22 @@
             "value": "Your location is not available right now. Choose a manual location instead."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ubicación no está disponible ahora. Elige una ubicación manual."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Votre position n'est pas disponible pour le moment. Choisissez plutôt un lieu manuel."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、位置情報を利用できません。代わりに手動の場所を選んでください。"
           }
         }
       }
@@ -1705,10 +3173,22 @@
             "value": "macOS needs your approval. Allow Soluna in System Settings, General, Login Items."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS necesita tu aprobación. Permite Soluna en Ajustes del Sistema, General, Ítems de inicio."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "macOS demande votre autorisation. Autorisez Soluna dans Réglages Système, Général, Ouverture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSの承認が必要です。システム設定の「一般」→「ログイン項目」でSolunaを許可してください。"
           }
         }
       }

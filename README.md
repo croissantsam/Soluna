@@ -8,6 +8,27 @@ Sun-and-twilight timeline. It docks to the MacBook notch: a Sun or Moon symbol
 sits beside the camera housing, and it expands into a card on hover or click. A
 dashboard window and a menu-bar entry are the fallbacks.
 
+## Install with Homebrew
+
+This repository is also a Homebrew tap. Its cask `Casks/soluna.rb` installs the
+latest release:
+
+```sh
+brew tap croissantsam/soluna https://github.com/croissantsam/Soluna
+brew trust croissantsam/soluna
+brew install --cask soluna
+```
+
+The build is signed ad hoc, not notarized, so macOS may block the first launch.
+Clear the flag once:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Soluna.app
+```
+
+Update with `brew upgrade --cask soluna`. Each new release needs the new
+`version` and `sha256` in `Casks/soluna.rb`.
+
 ## Build and run
 
 Requirements: macOS 15 or later, Xcode 15 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
@@ -29,7 +50,7 @@ GitHub Actions builds and publishes the app: `.github/workflows/release.yml`.
   `project.yml`.
 
 The job installs XcodeGen, builds a universal Release archive (Apple Silicon and
-Intel) on a macOS 26 runner, checks the signature and the architectures, zips
+Intel) on a macOS 15 runner, checks the signature and the architectures, zips
 `Soluna.app`, and creates the GitHub release with generated notes. The tag gives
 `CFBundleShortVersionString`, the run number gives `CFBundleVersion`. If the
 release for that tag exists, the zip is replaced.
@@ -71,7 +92,9 @@ the menu-bar menu.
 
 Menu-bar menu: Show Soluna, Location mode, Pause animations, Settings, Quit.
 
-Settings has three tabs: Location, General, About. General holds "Start Soluna
+The interface ships in English, French, Spanish and Japanese. General, at the top,
+holds a Language picker: System, or one of the four. Soluna restarts to apply the
+choice. Settings has three tabs: Location, General, About. General holds "Start Soluna
 at login" (off by default, built on `SMAppService`), notifications, pause
 animations and the notch panel switch. macOS is the source of truth for the
 login item: the switch reads the status again each time the tab opens, and if
@@ -85,7 +108,7 @@ macOS asks for approval, allow Soluna in System Settings, General, Login Items.
 | 2. Location (automatic, manual, permission handling) | Done |
 | 3. Dashboard, Moon disc, timeline, empty/error states | Done |
 | 4. Menu-bar entry, notch panel, documented fallback | Done |
-| 5. Animations, optional notifications, settings, en/fr localization | Done |
+| 5. Animations, optional notifications, settings, en/fr/es/ja localization | Done |
 
 ## Astronomy source and licence
 

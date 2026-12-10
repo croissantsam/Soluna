@@ -237,6 +237,36 @@ final class AppState {
         }
     }
 
+    // MARK: - Language
+
+    /// Saves the choice, then restarts the app. macOS fixes the interface
+    /// language at launch, so the new strings can only appear in a new process.
+    func changeLanguage(to language: AppLanguage) {
+        guard language != settings.language else { return }
+        settings.language = language
+        language.apply()
+        restartForLanguageChange()
+    }
+
+    /// True when the new copy of the app did not start. The app stays open and
+    /// the settings window explains what to do.
+    private(set) var languageRestartFailed = false
+
+    func retryLanguageRestart() {
+        restartForLanguageChange()
+    }
+
+    func dismissLanguageRestartFailure() {
+        languageRestartFailed = false
+    }
+
+    private func restartForLanguageChange() {
+        languageRestartFailed = false
+        AppLanguage.relaunch { [weak self] in
+            self?.languageRestartFailed = true
+        }
+    }
+
     // MARK: - Notifications
 
     func setNotificationsEnabled(_ enabled: Bool) async {

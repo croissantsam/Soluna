@@ -1,0 +1,2 @@
+"NSLocationUsageDescription" = "Solunaは現在地での太陽と月の時刻を計算するために位置情報を使います。座標はこのMac内に留まります。";
+"NSLocationWhenInUseUsageDescription" = "Solunaは現在地での太陽と月の時刻を計算するために位置情報を使います。座標はこのMac内に留まります。";

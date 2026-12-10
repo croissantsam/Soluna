@@ -7,6 +7,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var notchController: NotchController?
     private var settingsWindowController: SettingsWindowController?
 
+    override init() {
+        super.init()
+        // Apply the saved interface language before any view reads a string.
+        AppLanguage.stored.apply()
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         let state = AppState.shared
 
