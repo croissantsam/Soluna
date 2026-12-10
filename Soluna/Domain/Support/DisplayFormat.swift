@@ -44,6 +44,16 @@ enum DisplayFormat {
         "\(time(interval.start, timeZone: timeZone)) – \(time(interval.end, timeZone: timeZone))"
     }
 
+    /// A length of time such as "13 hr, 39 min", in the user's language. Hours and
+    /// minutes only: a night is never written in seconds.
+    static func duration(_ interval: TimeInterval) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.allowedUnits = [.hour, .minute]
+        formatter.unitsStyle = .abbreviated
+        formatter.maximumUnitCount = 2
+        return formatter.string(from: max(0, interval)) ?? ""
+    }
+
     static func percent(_ fraction: Double) -> String {
         fraction.formatted(.percent.precision(.fractionLength(0)))
     }

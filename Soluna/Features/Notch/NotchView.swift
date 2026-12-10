@@ -10,10 +10,10 @@ import SwiftUI
 ///
 /// The expanded card is a summary, not the dashboard. While the Sun is up it
 /// shows the current Sun phase with the time, sunrise and sunset, and the day's
-/// progress. After the Sun sets it shows the Moon: the phase with the time,
-/// moonrise and moonset, and the progress of the night. Sunrise and sunset leave
-/// the card at sunset, so no time that has passed stays on screen. The full day
-/// timeline lives in the dashboard window.
+/// progress. After the Sun sets it shows the Moon phase with the time, the length
+/// of the night from sunset to sunrise, how much of it is left, and the progress
+/// of the night. Sunrise and sunset leave the card at sunset, so no time that has
+/// passed stays on screen. The full day timeline lives in the dashboard window.
 ///
 /// On a display without a notch the panel is a small floating pill just below the
 /// menu bar, with the same symbol, and a click expands it.
@@ -259,7 +259,7 @@ struct NotchView: View {
                 }
                 .accessibilityElement(children: .combine)
 
-                Text(moonLine(snapshot.lunar))
+                Text(nightLine)
                     .font(.system(size: 12))
                     .foregroundStyle(Palette.secondaryText)
                     .lineLimit(1)
@@ -306,13 +306,20 @@ struct NotchView: View {
         return "\(sunrise) · \(rise) · \(sunset) · \(set)"
     }
 
-    /// Moonrise and moonset for today. A missing event shows a dash, never a guess.
-    private func moonLine(_ lunar: LunarSnapshot) -> String {
-        let rise = lunar.moonrise.map { DisplayFormat.time($0, timeZone: timeZone) } ?? "–"
-        let set = lunar.moonset.map { DisplayFormat.time($0, timeZone: timeZone) } ?? "–"
-        let moonrise = String(localized: "Moonrise", comment: "Lunar event")
-        let moonset = String(localized: "Moonset", comment: "Lunar event")
-        return "\(moonrise) · \(rise) · \(moonset) · \(set)"
+    /// The night itself: from sunset to sunrise, its length and how much of it is
+    /// left. The bar under it shows where the clock stands in that span. Without
+    /// a sunset and a sunrise the card shows a dash, never a guess.
+    private var nightLine: String {
+        let night = String(localized: "Night", comment: "Solar phase name")
+        guard let interval = state.snapshot?.night, interval.duration > 0 else {
+            return "\(night) · –"
+        }
+        let elapsed = min(max(state.now.timeIntervalSince(interval.start), 0), interval.duration)
+        let left = String(
+            localized: "\(DisplayFormat.duration(interval.duration - elapsed)) left",
+            comment: "Time left before sunrise"
+        )
+        return "\(night) · \(DisplayFormat.duration(interval.duration)) · \(left)"
     }
 
     private func illuminationLine(_ lunar: LunarSnapshot) -> String {
