@@ -365,6 +365,90 @@
         }
       }
     },
+    "Check for updates": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを確認"
+          }
+        }
+      }
+    },
+    "Check your connection and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your connection and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba tu conexión y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez votre connexion, puis réessayez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続を確認して、もう一度試してください。"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認中…"
+          }
+        }
+      }
+    },
     "Choose a manual location": {
       "localizations": {
         "en": {
@@ -473,6 +557,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "折りたたむ"
+          }
+        }
+      }
+    },
+    "Could not check for updates.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not check for updates."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron buscar actualizaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de rechercher les mises à jour."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを確認できませんでした。"
           }
         }
       }
@@ -865,6 +977,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "まもなくゴールデンアワー"
+          }
+        }
+      }
+    },
+    "Installed with Homebrew. Update with this command in Terminal:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed with Homebrew. Update with this command in Terminal:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalado con Homebrew. Actualiza con este comando en Terminal:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installé avec Homebrew. Mettez à jour avec cette commande dans le Terminal :"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew でインストールされています。ターミナルでこのコマンドを実行してください:"
           }
         }
       }
@@ -1905,6 +2045,34 @@
         }
       }
     },
+    "Open the download page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the download page"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la página de descarga"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la page de téléchargement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードページを開く"
+          }
+        }
+      }
+    },
     "Panel": {
       "localizations": {
         "en": {
@@ -2213,6 +2381,34 @@
         }
       }
     },
+    "SoluNotch %@ is the latest version.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch %@ is the latest version."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch %@ es la última versión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch %@ est la dernière version."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch %@ が最新バージョンです。"
+          }
+        }
+      }
+    },
     "SoluNotch restarts to apply the language.": {
       "localizations": {
         "en": {
@@ -2465,30 +2661,30 @@
         }
       }
     },
-    "Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.": {
+    "Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account, and only the update check uses the network. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled."
+            "value": "Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account, and only the update check uses the network. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las posiciones del Sol y la Luna se calculan en este Mac con fórmulas publicadas. SoluNotch no necesita cuenta ni conexión. Las horas de salida y puesta son estimaciones para un horizonte estándar; no se modelan el terreno ni la altitud reales."
+            "value": "Las posiciones del Sol y la Luna se calculan en este Mac con fórmulas publicadas. SoluNotch no necesita cuenta y solo la búsqueda de actualizaciones usa la red. Las horas de salida y puesta son estimaciones para un horizonte estándar; no se modelan el terreno ni la altitud reales."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les positions du Soleil et de la Lune sont calculées sur ce Mac avec des formules publiées. SoluNotch ne demande ni compte ni connexion. Les heures de lever et de coucher sont des estimations pour un horizon standard ; le relief et l'altitude réels ne sont pas pris en compte."
+            "value": "Les positions du Soleil et de la Lune sont calculées sur ce Mac avec des formules publiées. SoluNotch ne demande aucun compte et seule la recherche de mises à jour utilise le réseau. Les heures de lever et de coucher sont des estimations pour un horizon standard ; le relief et l'altitude réels ne sont pas pris en compte."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "太陽と月の位置は、公開された計算式でこのMac上で計算します。SoluNotchにアカウントもネットワーク接続も不要です。出没時刻は標準的な地平線での推定値で、実際の地形や標高は考慮しません。"
+            "value": "太陽と月の位置は、公開された計算式でこのMac上で計算します。SoluNotchにアカウントは不要で、ネットワークを使うのはアップデートの確認だけです。出没時刻は標準的な地平線での推定値で、実際の地形や標高は考慮しません。"
           }
         }
       }
@@ -2913,6 +3109,34 @@
         }
       }
     },
+    "Updates": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデート"
+          }
+        }
+      }
+    },
     "Use my location": {
       "localizations": {
         "en": {
@@ -2993,6 +3217,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "バージョン %@"
+          }
+        }
+      }
+    },
+    "Version %@ is available.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ is available."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión %@ está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version %@ est disponible."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@ が利用できます。"
           }
         }
       }

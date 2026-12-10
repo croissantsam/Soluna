@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -133,9 +134,12 @@ struct GeneralSettingsView: View {
         // status again each time this tab appears.
         .onAppear { state.loginItem.refresh() }
     }
+
 }
 
 struct AboutSettingsView: View {
+    @Environment(AppState.self) private var state
+
     private var version: String {
         let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
@@ -155,13 +159,80 @@ struct AboutSettingsView: View {
             Text(String(localized: "Version \(version)", comment: "Version line"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            updateSection
+
             Divider().padding(.vertical, 6)
-            Text("Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account and no network connection. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.")
+            Text("Sun and Moon positions are calculated on this Mac with published formulae. SoluNotch needs no account, and only the update check uses the network. Rise and set times are estimates for a standard horizon; real terrain and elevation are not modelled.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(24)
+    }
+
+    /// The check runs only on a click, so the app stays offline unless asked.
+    private var updateSection: some View {
+        VStack(spacing: 6) {
+            Button {
+                Task { await state.checkForUpdates() }
+            } label: {
+                Text(
+                    state.isCheckingForUpdates
+                        ? String(localized: "Checking…", comment: "Update button while checking")
+                        : String(localized: "Check for updates", comment: "Update button")
+                )
+            }
+            .controlSize(.small)
+            .disabled(state.isCheckingForUpdates)
+
+            if let result = state.updateResult {
+                updateResult(result)
+            }
+        }
+        .padding(.top, 2)
+    }
+
+    /// The answer of the last check, with the right next step: Terminal for a
+    /// Homebrew install, the download page for a manual one.
+    @ViewBuilder
+    private func updateResult(_ result: UpdateCheckResult) -> some View {
+        switch result {
+        case .upToDate(let latest):
+            Text(String(localized: "SoluNotch \(latest) is the latest version.", comment: "Update check result"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case .available(let latest, let releaseURL):
+            VStack(spacing: 4) {
+                Text(String(localized: "Version \(latest) is available.", comment: "Update check result"))
+                    .font(.caption)
+                    .fontWeight(.medium)
+                if UpdateChecker.isHomebrewInstall {
+                    Text("Installed with Homebrew. Update with this command in Terminal:")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("brew upgrade --cask solunotch")
+                        .font(.system(.caption2, design: .monospaced))
+                        .textSelection(.enabled)
+                } else {
+                    // A button, not a Link, so the text matches the check button.
+                    Button(String(localized: "Open the download page", comment: "Update button")) {
+                        NSWorkspace.shared.open(releaseURL)
+                    }
+                    .controlSize(.small)
+                }
+            }
+        case .failed:
+            VStack(spacing: 2) {
+                Text(String(localized: "Could not check for updates.", comment: "Update check result"))
+                    .font(.caption)
+                Text("Check your connection and try again.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }

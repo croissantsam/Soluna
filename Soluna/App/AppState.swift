@@ -19,6 +19,7 @@ final class AppState {
     private let engine: AstronomyCalculating
     private let solarEngine = AstronomyEngineService()
     private let locationProvider: LocationProviding
+    private let updateChecker: UpdateChecker
 
     private(set) var snapshot: AstronomySnapshot?
     private(set) var solarState: SolarState = .night
@@ -42,12 +43,14 @@ final class AppState {
         settings: SettingsStore,
         engine: AstronomyCalculating,
         locationProvider: LocationProviding,
-        notifications: NotificationScheduler
+        notifications: NotificationScheduler,
+        updateChecker: UpdateChecker = UpdateChecker()
     ) {
         self.settings = settings
         self.engine = engine
         self.locationProvider = locationProvider
         self.notifications = notifications
+        self.updateChecker = updateChecker
         self.loginItem = LoginItemController()
     }
 
@@ -280,5 +283,20 @@ final class AppState {
             settings.notificationsEnabled = false
             notifications.clearScheduled()
         }
+    }
+
+    // MARK: - Updates
+
+    private(set) var isCheckingForUpdates = false
+    /// The last answer from GitHub, or nil before the first check.
+    private(set) var updateResult: UpdateCheckResult?
+
+    /// Asks GitHub for the newest release. This runs only when the user asks, so
+    /// the app stays offline the rest of the time.
+    func checkForUpdates() async {
+        guard !isCheckingForUpdates else { return }
+        isCheckingForUpdates = true
+        defer { isCheckingForUpdates = false }
+        updateResult = await updateChecker.check()
     }
 }

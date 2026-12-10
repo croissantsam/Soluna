@@ -6,7 +6,9 @@ A native macOS app that shows the current solar phase, sunrise / solar noon /
 sunset, the Moon's phase and illumination, moonrise / moonset, and a 24-hour
 Sun-and-twilight timeline. It docks to the MacBook notch: a Sun or Moon symbol
 sits beside the camera housing, and it expands into a card on hover or click. A
-dashboard window and a menu-bar entry are the fallbacks.
+dashboard window and a menu-bar entry are the fallbacks. The About tab has a
+**Check for updates** button, which reads the latest GitHub release when you
+click it.
 
 ## Install with Homebrew
 
@@ -128,7 +130,9 @@ published algorithms, implemented from scratch:
   uses +0.125° (average parallax, refraction and semi-diameter).
 
 Because the code is written from published formulae, there is no licence to
-review beyond the project's own. No network access is used or required.
+review beyond the project's own. The astronomy needs no network. The only
+network call is the update check, and it runs only when the user clicks the
+button.
 
 ## Solar state thresholds
 
@@ -160,7 +164,8 @@ set today", "Below horizon all day" or "Moon does not rise today".
 - There is no default place. Manual mode has no coordinates until you type them,
   so the app never calculates for a place you did not choose.
 - Manual latitude / longitude and a label are stored in `UserDefaults`.
-- Coordinates never leave the Mac. Astronomy works offline.
+- Coordinates never leave the Mac. Astronomy works offline. The update check
+  contacts GitHub, sends no coordinates, and runs only on a click.
 
 ## Panel placement and fallback
 
