@@ -4,6 +4,9 @@ struct SolarCardView: View {
     let solarDay: SolarDay
     let currentState: SolarState
     let timeZone: TimeZone
+    /// The night around `now`: from the sunset before it to the sunrise after it.
+    let night: DateInterval?
+    let now: Date
 
     var body: some View {
         PanelCard(title: String(localized: "Sun", comment: "Solar card title"), systemImage: "sun.max") {
@@ -26,6 +29,20 @@ struct SolarCardView: View {
                 InfoRow(label: String(localized: "Sunrise", comment: "Solar event"), value: sunriseText)
                 InfoRow(label: String(localized: "Solar noon", comment: "Solar event"), value: solarNoonText)
                 InfoRow(label: String(localized: "Sunset", comment: "Solar event"), value: sunsetText)
+
+                // After sunset the card gives the night itself, the same numbers
+                // as the notch card: its length and what is left of it.
+                if !currentState.isSunlit, let night, night.duration > 0 {
+                    let elapsed = min(max(now.timeIntervalSince(night.start), 0), night.duration)
+                    InfoRow(
+                        label: String(localized: "Night", comment: "Solar phase name"),
+                        value: DisplayFormat.duration(night.duration)
+                    )
+                    InfoRow(
+                        label: String(localized: "Night left", comment: "Time left before sunrise"),
+                        value: DisplayFormat.duration(night.duration - elapsed)
+                    )
+                }
 
                 if let morning = solarDay.goldenHourMorning {
                     InfoRow(

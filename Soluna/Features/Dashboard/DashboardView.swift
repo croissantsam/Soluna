@@ -15,7 +15,9 @@ struct DashboardView: View {
                 SolarCardView(
                     solarDay: snapshot.solarDay,
                     currentState: state.solarState,
-                    timeZone: snapshot.timeZone
+                    timeZone: snapshot.timeZone,
+                    night: snapshot.night,
+                    now: state.now
                 )
                 LunarCardView(lunar: snapshot.lunar, timeZone: snapshot.timeZone)
                 DayTimelineView(timeline: snapshot.timeline, timeZone: snapshot.timeZone, now: state.now)

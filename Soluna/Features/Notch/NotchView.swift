@@ -355,7 +355,7 @@ struct NotchView: View {
     // MARK: - Shared
 
     private var isSunlit: Bool {
-        state.solarState == .daylight || state.solarState == .goldenHour
+        state.solarState.isSunlit
     }
 
     /// Sun in daylight and golden hour, Moon the rest of the time.
