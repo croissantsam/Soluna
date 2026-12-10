@@ -175,7 +175,7 @@ jobs:
             gh release upload "$TAG" "$ZIP" --clobber
           else
             gh release create "$TAG" "$ZIP" \
-              --title "Soluna $VERSION" \
+              --title "SoluNotch $VERSION" \
               --target "$GITHUB_SHA" \
               --generate-notes \
               --notes-file "$notes"
