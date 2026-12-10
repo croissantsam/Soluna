@@ -6,8 +6,8 @@ import SwiftUI
 @MainActor
 final class NotchController {
     static let compactSize = CGSize(width: 56, height: 38)
-    /// Content height of the open card: the Sun line, sunrise and sunset, and the
-    /// progress bar.
+    /// Content height of the open card: the state line, the rise and set line, and
+    /// the progress bar. The Sun and the Moon cards share it.
     static let expandedSize = CGSize(width: 400, height: 122)
     /// Content height of the short card that asks for a location. It is measured
     /// from its own text and buttons, so the open card has no empty space below.

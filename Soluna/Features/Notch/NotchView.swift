@@ -8,9 +8,12 @@ import SwiftUI
 /// menu bar beside the notch. Hovering that symbol, or clicking it, expands the
 /// card; leaving it collapses the card.
 ///
-/// The expanded card is a summary, not the dashboard: the current Sun phase with
-/// the time, sunrise and sunset, and the day's progress. The Moon and the full
-/// day timeline live in the dashboard window.
+/// The expanded card is a summary, not the dashboard. While the Sun is up it
+/// shows the current Sun phase with the time, sunrise and sunset, and the day's
+/// progress. After the Sun sets it shows the Moon: the phase with the time,
+/// moonrise and moonset, and the progress of the night. Sunrise and sunset leave
+/// the card at sunset, so no time that has passed stays on screen. The full day
+/// timeline lives in the dashboard window.
 ///
 /// On a display without a notch the panel is a small floating pill just below the
 /// menu bar, with the same symbol, and a click expands it.
@@ -114,8 +117,10 @@ struct NotchView: View {
                 consentSection
             } else if let error = state.errorMessage {
                 errorSection(error)
-            } else {
+            } else if isSunlit {
                 sunSection
+            } else {
+                moonSection
             }
         }
         .padding(18)
@@ -228,12 +233,68 @@ struct NotchView: View {
         }
     }
 
-    private func sectionTitle(_ text: String) -> some View {
-        Text(text)
-            .font(.system(size: 10, weight: .semibold))
-            .textCase(.uppercase)
-            .kerning(0.6)
-            .foregroundStyle(Palette.secondaryText)
+    /// The card after the Sun has set. Sunrise and sunset are gone: the Moon
+    /// takes their place, with the same shape as the day card.
+    private var moonSection: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            sectionTitle(
+                String(localized: "Moon", comment: "Lunar card title"),
+                trailing: state.snapshot.map { illuminationLine($0.lunar) }
+            )
+
+            if let snapshot = state.snapshot {
+                HStack(spacing: 9) {
+                    Image(systemName: state.solarState.symbolName)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Palette.silver)
+                    Text(snapshot.lunar.phaseName.localizedName)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Palette.primaryText)
+                        .lineLimit(1)
+                    Spacer(minLength: 8)
+                    Text(DisplayFormat.time(state.now, timeZone: timeZone))
+                        .font(.system(size: 17, weight: .semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(Palette.silver)
+                }
+                .accessibilityElement(children: .combine)
+
+                Text(moonLine(snapshot.lunar))
+                    .font(.system(size: 12))
+                    .foregroundStyle(Palette.secondaryText)
+                    .lineLimit(1)
+
+                progressBar(
+                    sample: DayProgress.sample(
+                        at: state.now,
+                        solarDay: snapshot.solarDay,
+                        night: snapshot.night,
+                        isSunUp: isSunlit
+                    )
+                )
+            } else {
+                Text(accessibilityLabel)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Palette.secondaryText)
+            }
+        }
+    }
+
+    /// An optional small value on the right of a section title, such as the
+    /// illuminated share of the Moon.
+    private func sectionTitle(_ text: String, trailing: String? = nil) -> some View {
+        HStack(spacing: 8) {
+            Text(text)
+            if let trailing {
+                Spacer(minLength: 8)
+                Text(trailing)
+                    .lineLimit(1)
+            }
+        }
+        .font(.system(size: 10, weight: .semibold))
+        .textCase(.uppercase)
+        .kerning(0.6)
+        .foregroundStyle(Palette.secondaryText)
     }
 
     /// Sunrise and sunset for today. A missing event shows a dash, never a guess.
@@ -243,6 +304,22 @@ struct NotchView: View {
         let sunrise = String(localized: "Sunrise", comment: "Solar event")
         let sunset = String(localized: "Sunset", comment: "Solar event")
         return "\(sunrise) · \(rise) · \(sunset) · \(set)"
+    }
+
+    /// Moonrise and moonset for today. A missing event shows a dash, never a guess.
+    private func moonLine(_ lunar: LunarSnapshot) -> String {
+        let rise = lunar.moonrise.map { DisplayFormat.time($0, timeZone: timeZone) } ?? "–"
+        let set = lunar.moonset.map { DisplayFormat.time($0, timeZone: timeZone) } ?? "–"
+        let moonrise = String(localized: "Moonrise", comment: "Lunar event")
+        let moonset = String(localized: "Moonset", comment: "Lunar event")
+        return "\(moonrise) · \(rise) · \(moonset) · \(set)"
+    }
+
+    private func illuminationLine(_ lunar: LunarSnapshot) -> String {
+        String(
+            localized: "\(DisplayFormat.percent(lunar.illuminationFraction)) illuminated",
+            comment: "Illuminated fraction of the Moon"
+        )
     }
 
     /// Amber through the day, silver through the night: the same bar, the same
@@ -258,7 +335,13 @@ struct NotchView: View {
         }
         .frame(height: 4)
         .accessibilityElement()
-        .accessibilityLabel(Text(String(localized: "Day progress", comment: "Progress bar label")))
+        .accessibilityLabel(
+            Text(
+                sample.phase == .daylight
+                    ? String(localized: "Day progress", comment: "Progress bar label")
+                    : String(localized: "Night progress", comment: "Progress bar label")
+            )
+        )
         .accessibilityValue(Text(DisplayFormat.percent(sample.fraction)))
     }
 

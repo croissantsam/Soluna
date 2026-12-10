@@ -1541,6 +1541,34 @@
         }
       }
     },
+    "Night progress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night progress"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progreso de la noche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progression de la nuit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜の進み具合"
+          }
+        }
+      }
+    },
     "No geocoding is used: enter coordinates yourself. Times are shown in your Mac's time zone.": {
       "localizations": {
         "en": {
