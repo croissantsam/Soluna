@@ -237,10 +237,7 @@ struct NotchView: View {
     /// takes their place, with the same shape as the day card.
     private var moonSection: some View {
         VStack(alignment: .leading, spacing: 9) {
-            sectionTitle(
-                String(localized: "Moon", comment: "Lunar card title"),
-                trailing: state.snapshot.map { illuminationLine($0.lunar) }
-            )
+            sectionTitle(String(localized: "Moon", comment: "Lunar card title"))
 
             if let snapshot = state.snapshot {
                 HStack(spacing: 9) {
@@ -280,21 +277,12 @@ struct NotchView: View {
         }
     }
 
-    /// An optional small value on the right of a section title, such as the
-    /// illuminated share of the Moon.
-    private func sectionTitle(_ text: String, trailing: String? = nil) -> some View {
-        HStack(spacing: 8) {
-            Text(text)
-            if let trailing {
-                Spacer(minLength: 8)
-                Text(trailing)
-                    .lineLimit(1)
-            }
-        }
-        .font(.system(size: 10, weight: .semibold))
-        .textCase(.uppercase)
-        .kerning(0.6)
-        .foregroundStyle(Palette.secondaryText)
+    private func sectionTitle(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 10, weight: .semibold))
+            .textCase(.uppercase)
+            .kerning(0.6)
+            .foregroundStyle(Palette.secondaryText)
     }
 
     /// Sunrise and sunset for today. A missing event shows a dash, never a guess.
@@ -306,7 +294,7 @@ struct NotchView: View {
         return "\(sunrise) · \(rise) · \(sunset) · \(set)"
     }
 
-    /// The night itself: from sunset to sunrise, its length and how much of it is
+    /// The night itself: when it starts, when it ends, and how much of it is
     /// left. The bar under it shows where the clock stands in that span. Without
     /// a sunset and a sunrise the card shows a dash, never a guess.
     private var nightLine: String {
@@ -319,14 +307,7 @@ struct NotchView: View {
             localized: "\(DisplayFormat.duration(interval.duration - elapsed)) left",
             comment: "Time left before sunrise"
         )
-        return "\(night) · \(DisplayFormat.duration(interval.duration)) · \(left)"
-    }
-
-    private func illuminationLine(_ lunar: LunarSnapshot) -> String {
-        String(
-            localized: "\(DisplayFormat.percent(lunar.illuminationFraction)) illuminated",
-            comment: "Illuminated fraction of the Moon"
-        )
+        return "\(night) · \(DisplayFormat.interval(interval, timeZone: timeZone)) · \(left)"
     }
 
     /// Amber through the day, silver through the night: the same bar, the same

@@ -11,14 +11,9 @@ struct LunarCardView: View {
                     MoonDiscView(illumination: lunar.illuminationFraction, isWaxing: lunar.isWaxing)
                         .frame(width: 40, height: 40)
                         .accessibilityLabel(moonAccessibilityLabel)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(lunar.phaseName.localizedName)
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(Palette.primaryText)
-                        Text(illuminationText)
-                            .font(.system(size: 12))
-                            .foregroundStyle(Palette.secondaryText)
-                    }
+                    Text(lunar.phaseName.localizedName)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Palette.primaryText)
                     Spacer(minLength: 0)
                 }
                 .accessibilityElement(children: .combine)
@@ -36,13 +31,6 @@ struct LunarCardView: View {
                 }
             }
         }
-    }
-
-    private var illuminationText: String {
-        String(
-            localized: "\(DisplayFormat.percent(lunar.illuminationFraction)) illuminated",
-            comment: "Illuminated fraction of the Moon"
-        )
     }
 
     private var moonAccessibilityLabel: String {

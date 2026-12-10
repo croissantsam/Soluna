@@ -1,34 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%@ illuminated": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ illuminated"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ iluminada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ éclairée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 輝面"
-          }
-        }
-      }
-    },
     "%@ left": {
       "localizations": {
         "en": {

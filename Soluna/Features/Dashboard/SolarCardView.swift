@@ -36,7 +36,7 @@ struct SolarCardView: View {
                     let elapsed = min(max(now.timeIntervalSince(night.start), 0), night.duration)
                     InfoRow(
                         label: String(localized: "Night", comment: "Solar phase name"),
-                        value: DisplayFormat.duration(night.duration)
+                        value: DisplayFormat.interval(night, timeZone: timeZone)
                     )
                     InfoRow(
                         label: String(localized: "Night left", comment: "Time left before sunrise"),
