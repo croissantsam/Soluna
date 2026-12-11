@@ -8,7 +8,6 @@ struct AstronomySnapshot: Sendable {
     let generatedAt: Date
     let solarDay: SolarDay
     let lunar: LunarSnapshot
-    let timeline: DayTimeline
     /// The night around `generatedAt`: from the sunset before it to the sunrise
     /// after it. `nil` when the Sun does not set or rise on those days.
     let night: DateInterval?
@@ -45,12 +44,6 @@ protocol AstronomyCalculating: Sendable {
         coordinate: GeoCoordinate,
         timeZone: TimeZone
     ) async throws -> LunarSnapshot
-
-    func dayTimeline(
-        forDayOf date: Date,
-        coordinate: GeoCoordinate,
-        timeZone: TimeZone
-    ) async throws -> DayTimeline
 
     /// Night around `date`: from the sunset before it to the sunrise after it, so
     /// the dark hours can show their own progress even across midnight.

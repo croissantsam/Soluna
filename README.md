@@ -2,11 +2,10 @@
 
 *A little universe in your notch.*
 
-A native macOS app that shows the current solar phase, sunrise / solar noon /
-sunset, the Moon's phase and illumination, moonrise / moonset, and a 24-hour
-Sun-and-twilight timeline. It docks to the MacBook notch: a Sun or Moon symbol
-sits beside the camera housing, and it expands into a card on hover or click. A
-dashboard window and a menu-bar entry are the fallbacks. The About tab has a
+A native macOS app that shows the current solar phase, sunrise, sunset, the
+Moon's phase, and the progress of the day or of the night. It docks to the
+MacBook notch: a Sun or Moon symbol sits beside the camera housing, and it
+expands into a card on hover or click. A menu-bar entry is the fallback. The About tab has a
 **Check for updates** button, which reads the latest GitHub release when you
 click it.
 
@@ -81,8 +80,7 @@ xattr -dr com.apple.quarantine /Applications/SoluNotch.app
 ## Launch and windows
 
 SoluNotch is a menu-bar utility (`LSUIElement`), so it has no Dock icon. At launch it
-shows only the menu-bar item and the notch panel; the dashboard window stays
-closed until you choose **Show SoluNotch**.
+shows only the menu-bar item and the notch panel.
 
 On a notched Mac, moving the pointer onto the notch itself (or onto the Sun or
 Moon symbol beside it), or clicking there, expands the card; moving the pointer
@@ -90,11 +88,10 @@ away collapses it. The open card starts at the top edge of the screen and is
 pure black, so it reads as the notch growing downward. On a display without a
 notch, a click on the pill expands it. The card is a summary: the solar phase,
 the time, sunrise and sunset, and the progress of the day (amber) or of the
-night (silver). The Moon and the day timeline live in the dashboard window, which
-opens from
-the menu-bar menu.
+night (silver). At night the card gives the night's start and end times and the
+time left, with the Moon's phase.
 
-Menu-bar menu: Show SoluNotch, Location mode, Pause animations, Settings, Quit.
+Menu-bar menu: Location mode, Pause animations, Settings, Quit.
 
 The interface ships in English, French, Spanish and Japanese. General, at the top,
 holds a Language picker: System, or one of the four. SoluNotch restarts to apply the
@@ -110,7 +107,7 @@ macOS asks for approval, allow SoluNotch in System Settings, General, Login Item
 |---|---|
 | 1. Astronomy core and domain models | Done |
 | 2. Location (automatic, manual, permission handling) | Done |
-| 3. Dashboard, Moon disc, timeline, empty/error states | Done |
+| 3. Notch card, Moon, night line, empty and error states | Done |
 | 4. Menu-bar entry, notch panel, documented fallback | Done |
 | 5. Animations, optional notifications, settings, en/fr/es/ja localization | Done |
 
@@ -154,8 +151,8 @@ photographic "golden hour = Sun up to 6° above the horizon" and calls the last
 part of civil twilight (−4° to 0°) the blue hour. Every band is reachable and a
 unit test enforces that.
 
-Missing events are never invented: at high latitudes the app shows "Sun does not
-set today", "Below horizon all day" or "Moon does not rise today".
+Missing events are never invented: when the Sun does not set or rise on those
+days, the night line shows a dash instead of a guessed time.
 
 ## Location and privacy
 
@@ -191,9 +188,9 @@ No private APIs or undocumented selectors are used.
 
 ## Refresh and resources
 
-One 30-second clock updates the current state and the timeline marker. Solar and
-lunar events are calculated once per local day, and again when the location, date
-or time zone changes. The clock stops when neither the panel nor the window is
+One 30-second clock updates the current state, the clock text and the progress
+bar. Solar and lunar events are calculated once per local day, and again when the
+location, date or time zone changes. The clock stops when the panel is not
 visible. No continuous animation loop runs.
 
 ## Tests
@@ -211,10 +208,8 @@ visible. No continuous animation loop runs.
 - All eight phase names, waxing versus waning.
 - Moonrise/moonset matching the altitude threshold, and a Moon that stays below
   the horizon all day at 78° N.
-- Classifier boundaries, every state reachable, timeline agreeing with the
-  classifier.
-- Timeline contiguity, full-day coverage, polar night, and panel geometry for
-  notched, small and offset displays.
+- Classifier boundaries, and every state reachable.
+- Panel geometry for notched, small and offset displays.
 
 ## Known limitations
 
@@ -225,12 +220,9 @@ visible. No continuous animation loop runs.
   and altitude are not modelled, so real times can differ by several minutes.
 - The Moon's position is geocentric; topocentric parallax is folded into the
   rise/set threshold rather than computed per instant.
-- Timeline band edges are sampled every two minutes, so a boundary can be off by
-  up to two minutes in the graphic (the text times are exact).
 - Manual location has no geocoding or search; enter coordinates directly.
 - The notch panel was checked by hand on one notched MacBook: hovering the symbol
   expands the card, leaving it collapses the card, and a click on the symbol also
-  expands it. The dashboard window, its buttons and the Settings window were not
-  clicked through.
+  expands it. The Settings window was not clicked through.
 - "Start at login" was not registered: doing so would add a real login item to
   this Mac. Only the status read and the window flow were checked.

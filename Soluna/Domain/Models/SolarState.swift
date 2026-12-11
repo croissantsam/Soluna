@@ -49,7 +49,7 @@ enum SolarState: String, Codable, CaseIterable, Sendable {
     }
 
     /// True while the Sun is above the horizon: daylight and golden hour. The
-    /// notch card and the dashboard both read this, so they switch together.
+    /// notch card reads this, so the day and the night layout switch together.
     var isSunlit: Bool {
         self == .daylight || self == .goldenHour
     }

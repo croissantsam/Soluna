@@ -53,8 +53,4 @@ enum DisplayFormat {
         formatter.maximumUnitCount = 2
         return formatter.string(from: max(0, interval)) ?? ""
     }
-
-    static func percent(_ fraction: Double) -> String {
-        fraction.formatted(.percent.precision(.fractionLength(0)))
-    }
 }

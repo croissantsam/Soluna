@@ -29,34 +29,6 @@
         }
       }
     },
-    "%@, %@ illuminated": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %@ illuminated"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %@ iluminada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %@ éclairée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@、%@ 輝面"
-          }
-        }
-      }
-    },
     "A little universe in your notch.": {
       "localizations": {
         "en": {
@@ -225,34 +197,6 @@
         }
       }
     },
-    "Below horizon all day": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Below horizon all day"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bajo el horizonte todo el día"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sous l'horizon toute la journée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一日中地平線の下"
-          }
-        }
-      }
-    },
     "Blue hour": {
       "localizations": {
         "en": {
@@ -277,62 +221,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ブルーアワー"
-          }
-        }
-      }
-    },
-    "Blue hour (evening)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blue hour (evening)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hora azul (vespertina)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heure bleue (soir)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ブルーアワー（夕方）"
-          }
-        }
-      }
-    },
-    "Calculating": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculating"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculando"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calcul"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "計算中"
           }
         }
       }
@@ -533,34 +421,6 @@
         }
       }
     },
-    "Collapse": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collapse"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contraer"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réduire"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "折りたたむ"
-          }
-        }
-      }
-    },
     "Could not check for updates.": {
       "localizations": {
         "en": {
@@ -613,34 +473,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在地"
-          }
-        }
-      }
-    },
-    "Current phase: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current phase: %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fase actual: %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phase actuelle : %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在の状態：%@"
           }
         }
       }
@@ -921,34 +753,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ゴールデンアワー"
-          }
-        }
-      }
-    },
-    "Golden hour (evening)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Golden hour (evening)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hora dorada (vespertina)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heure dorée (soir)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ゴールデンアワー（夕方）"
           }
         }
       }
@@ -1429,146 +1233,6 @@
         }
       }
     },
-    "Moon does not rise today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon does not rise today"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Luna no sale hoy"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Lune ne se lève pas aujourd'hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は月が昇りません"
-          }
-        }
-      }
-    },
-    "Moon does not set today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon does not set today"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Luna no se pone hoy"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Lune ne se couche pas aujourd'hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は月が沈みません"
-          }
-        }
-      }
-    },
-    "Moon stays below the horizon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moon stays below the horizon"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Luna permanece bajo el horizonte"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Lune reste sous l'horizon"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月は地平線の下にあります"
-          }
-        }
-      }
-    },
-    "Moonrise": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moonrise"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salida de la Luna"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lever de la Lune"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月の出"
-          }
-        }
-      }
-    },
-    "Moonset": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moonset"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puesta de la Luna"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coucher de la Lune"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月の入り"
-          }
-        }
-      }
-    },
     "Nautical twilight": {
       "localizations": {
         "en": {
@@ -1625,34 +1289,6 @@
         }
       }
     },
-    "Next full moon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next full moon"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próxima luna llena"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prochaine pleine lune"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "次の満月"
-          }
-        }
-      }
-    },
     "Night": {
       "localizations": {
         "en": {
@@ -1677,34 +1313,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "夜"
-          }
-        }
-      }
-    },
-    "Night left": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Night left"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noche restante"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuit restante"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "夜の残り"
           }
         }
       }
@@ -1793,90 +1401,6 @@
         }
       }
     },
-    "No sunrise today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sunrise today"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoy no sale el Sol"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas de lever du Soleil aujourd'hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は日の出がありません"
-          }
-        }
-      }
-    },
-    "No sunset today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sunset today"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoy no se pone el Sol"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas de coucher du Soleil aujourd'hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は日の入りがありません"
-          }
-        }
-      }
-    },
-    "Not available": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not available"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No disponible"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non disponible"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "利用できません"
-          }
-        }
-      }
-    },
     "Not requested yet": {
       "localizations": {
         "en": {
@@ -1957,34 +1481,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "通知は初期状態でオフです。許可はこの項目をオンにしたときだけ求めます。"
-          }
-        }
-      }
-    },
-    "Notifications are optional and off by default.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications are optional and off by default."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las notificaciones son opcionales y están desactivadas por defecto."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les notifications sont facultatives et désactivées par défaut."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通知は任意で、初期状態ではオフです。"
           }
         }
       }
@@ -2325,34 +1821,6 @@
         }
       }
     },
-    "Show SoluNotch": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show SoluNotch"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar SoluNotch"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher SoluNotch"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SoluNotchを表示"
-          }
-        }
-      }
-    },
     "Show SoluNotch in the notch": {
       "localizations": {
         "en": {
@@ -2381,34 +1849,6 @@
         }
       }
     },
-    "Solar noon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solar noon"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mediodía solar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Midi solaire"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "南中時刻"
-          }
-        }
-      }
-    },
     "SoluNotch %@ is the latest version.": {
       "localizations": {
         "en": {
@@ -2433,34 +1873,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "SoluNotch %@ が最新バージョンです。"
-          }
-        }
-      }
-    },
-    "SoluNotch restarts to apply the language.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SoluNotch restarts to apply the language."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SoluNotch se reinicia para aplicar el idioma."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SoluNotch redémarre pour appliquer la langue."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "言語を適用するためSoluNotchを再起動します。"
           }
         }
       }
@@ -2573,6 +1985,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "SoluNotchはパネルをメニューバーのすぐ下、画面の中央に置きます。カメラを覆うことはなく、フルスクリーンのアプリには表示されません。"
+          }
+        }
+      }
+    },
+    "SoluNotch restarts to apply the language.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch restarts to apply the language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch se reinicia para aplicar el idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SoluNotch redémarre pour appliquer la langue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語を適用するためSoluNotchを再起動します。"
           }
         }
       }
@@ -2713,62 +2153,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "太陽と月の位置は、公開された計算式でこのMac上で計算します。SoluNotchにアカウントは不要で、ネットワークを使うのはアップデートの確認だけです。出没時刻は標準的な地平線での推定値で、実際の地形や標高は考慮しません。"
-          }
-        }
-      }
-    },
-    "Sun and twilight": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sun and twilight"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sol y crepúsculo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soleil et crépuscule"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "太陽と薄明"
-          }
-        }
-      }
-    },
-    "Sun does not set today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sun does not set today"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El Sol no se pone hoy"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le Soleil ne se couche pas aujourd'hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日は日が沈みません"
           }
         }
       }
@@ -3025,34 +2409,6 @@
         }
       }
     },
-    "Today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoy"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aujourd'hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日"
-          }
-        }
-      }
-    },
     "Try again": {
       "localizations": {
         "en": {
@@ -3105,62 +2461,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "不明"
-          }
-        }
-      }
-    },
-    "Updated %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updated %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualizado %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mis à jour à %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新：%@"
-          }
-        }
-      }
-    },
-    "Updates": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updates"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualizaciones"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mises à jour"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アップデート"
           }
         }
       }
@@ -3413,34 +2713,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "十日夜"
-          }
-        }
-      }
-    },
-    "Working out the Sun and Moon for your location…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Working out the Sun and Moon for your location…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculando el Sol y la Luna para tu ubicación…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calcul du Soleil et de la Lune pour votre lieu…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この場所の太陽と月を計算しています…"
           }
         }
       }

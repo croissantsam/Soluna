@@ -43,17 +43,4 @@ final class SolarStateClassifierTests: XCTestCase {
             accuracy: 1e-9
         )
     }
-
-    func testTimelineAgreesWithClassifier() async throws {
-        let engine = AstronomyEngineService()
-        let date = Date(timeIntervalSince1970: 1_718_900_000)
-        let timeline = try await engine.dayTimeline(forDayOf: date, coordinate: paris, timeZone: parisZone)
-
-        XCTAssertFalse(timeline.segments.isEmpty)
-        for segment in timeline.segments where segment.interval.duration > 600 {
-            let middle = segment.interval.start.addingTimeInterval(segment.interval.duration / 2)
-            let recomputed = engine.solarState(at: middle, coordinate: paris).state
-            XCTAssertEqual(recomputed, segment.state, "Timeline band disagrees with the classifier at \(middle)")
-        }
-    }
 }

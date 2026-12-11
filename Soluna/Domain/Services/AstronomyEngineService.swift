@@ -50,14 +50,6 @@ struct AstronomyEngineService: AstronomyCalculating {
         try Self.makeLunarSnapshot(date: date, coordinate: coordinate, timeZone: timeZone)
     }
 
-    func dayTimeline(
-        forDayOf date: Date,
-        coordinate: GeoCoordinate,
-        timeZone: TimeZone
-    ) async throws -> DayTimeline {
-        Self.makeTimeline(date: date, coordinate: coordinate, timeZone: timeZone)
-    }
-
     /// Sunset before `date` and the sunrise after it. Added here so the view never
     /// does astronomy, and used for the night progress bar after dark.
     func nightWindow(
@@ -199,38 +191,6 @@ struct AstronomyEngineService: AstronomyCalculating {
             nextFullMoon: nextPhaseDate(target: 180, after: date),
             nextLastQuarter: nextPhaseDate(target: 270, after: date)
         )
-    }
-
-    // MARK: - Timeline
-
-    static func makeTimeline(
-        date: Date,
-        coordinate: GeoCoordinate,
-        timeZone: TimeZone
-    ) -> DayTimeline {
-        let classifier = SolarStateClassifier()
-        let window = dayWindow(containing: date, timeZone: timeZone)
-        var segments: [DayTimeline.Segment] = []
-        var currentState: SolarState?
-        var segmentStart = window.start
-
-        var time = window.start
-        while time < window.end {
-            let state = classifier.state(forAltitude: sunAltitude(at: time, coordinate: coordinate))
-            if state != currentState {
-                if let previous = currentState, time > segmentStart {
-                    segments.append(DayTimeline.Segment(state: previous, interval: DateInterval(start: segmentStart, end: time)))
-                }
-                currentState = state
-                segmentStart = time
-            }
-            time = time.addingTimeInterval(sampleStep)
-        }
-        if let previous = currentState, window.end > segmentStart {
-            segments.append(DayTimeline.Segment(state: previous, interval: DateInterval(start: segmentStart, end: window.end)))
-        }
-
-        return DayTimeline(start: window.start, end: window.end, segments: segments)
     }
 
     // MARK: - Day window

@@ -6,16 +6,8 @@ struct SolunaApp: App {
     @State private var state = AppState.shared
 
     var body: some Scene {
-        // A menu-bar utility: nothing but the menu-bar item and the panel at
-        // launch. The dashboard window opens only on request.
-        Window("SoluNotch", id: "dashboard") {
-            DashboardWindowView()
-                .environment(state)
-                .preferredColorScheme(.dark)
-        }
-        .defaultSize(width: 440, height: 760)
-        .defaultLaunchBehavior(.suppressed)
-
+        // A menu-bar utility: the menu-bar item and the notch panel, nothing
+        // else. Settings has its own window, opened on request.
         MenuBarExtra {
             MenuBarMenuView()
                 .environment(state)

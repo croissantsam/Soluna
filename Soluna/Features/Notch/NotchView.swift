@@ -13,7 +13,7 @@ import SwiftUI
 /// progress. After the Sun sets it shows the Moon phase with the time, the length
 /// of the night from sunset to sunrise, how much of it is left, and the progress
 /// of the night. Sunrise and sunset leave the card at sunset, so no time that has
-/// passed stays on screen. The full day timeline lives in the dashboard window.
+/// passed stays on screen.
 ///
 /// On a display without a notch the panel is a small floating pill just below the
 /// menu bar, with the same symbol, and a click expands it.
@@ -330,7 +330,7 @@ struct NotchView: View {
                     : String(localized: "Night progress", comment: "Progress bar label")
             )
         )
-        .accessibilityValue(Text(DisplayFormat.percent(sample.fraction)))
+        .accessibilityValue(Text(sample.fraction, format: .percent.precision(.fractionLength(0))))
     }
 
     // MARK: - Shared

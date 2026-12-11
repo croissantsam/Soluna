@@ -5,16 +5,8 @@ import SwiftUI
 /// way to reach every action.
 struct MenuBarMenuView: View {
     @Environment(AppState.self) private var state
-    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button(String(localized: "Show SoluNotch", comment: "Menu item")) {
-            openWindow(id: "dashboard")
-            NSApp.activate()
-        }
-
-        Divider()
-
         Menu(String(localized: "Location", comment: "Menu item")) {
             Picker(
                 String(localized: "Location mode", comment: "Menu item"),

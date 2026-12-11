@@ -37,7 +37,6 @@ final class AppState {
     private var isRefreshing = false
     private var lastRefreshAttempt: Date?
     private var isPanelVisible = false
-    private var isWindowVisible = false
 
     init(
         settings: SettingsStore,
@@ -101,15 +100,10 @@ final class AppState {
         updateActivity()
     }
 
-    func setWindowVisible(_ visible: Bool) {
-        isWindowVisible = visible
-        updateActivity()
-    }
-
-    /// The clock runs only while something is on screen, as the resource rules
+    /// The clock runs only while the panel is on screen, as the resource rules
     /// in the spec require.
     private func updateActivity() {
-        guard isPanelVisible || isWindowVisible else {
+        guard isPanelVisible else {
             stopClock()
             return
         }
@@ -146,7 +140,6 @@ final class AppState {
             // for the duration of the calculation.
             let solar = try await engine.solarDay(for: date, coordinate: resolved.coordinate, timeZone: timeZone)
             let lunar = try await engine.lunarSnapshot(for: date, coordinate: resolved.coordinate, timeZone: timeZone)
-            let timeline = try await engine.dayTimeline(forDayOf: date, coordinate: resolved.coordinate, timeZone: timeZone)
             let night = try await engine.nightWindow(for: date, coordinate: resolved.coordinate, timeZone: timeZone)
 
             let snapshot = AstronomySnapshot(
@@ -156,7 +149,6 @@ final class AppState {
                 generatedAt: date,
                 solarDay: solar,
                 lunar: lunar,
-                timeline: timeline,
                 night: night
             )
             self.snapshot = snapshot
